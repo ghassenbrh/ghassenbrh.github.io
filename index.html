@@ -5156,49 +5156,50 @@
          4. SPOTLIGHT SKILLS BENTO + EXEMPLE5 CERTIFICATE GALLERY
          ========================================================= */
       const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
-      const sv = (body, cls = 'ti-svg') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${body}</svg>`;
+      const SI = 'https://cdn.simpleicons.org/';
+      const brandImg = (url, alt = '', cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="${url}" alt="${alt}" loading="lazy" style="border-radius:8px; object-fit:contain;" />`;
 
-      const INLINE_MARKS = {
-        'NVIDIA Jetson': sv('<rect x="3" y="3" width="18" height="18" rx="4" fill="rgba(118,185,0,0.16)" stroke="#76b900" stroke-width="1.8"/><path d="M7.2 12c1.4-2.6 4.2-3.8 7-2.6 1.7.7 2.8 2 2.8 2.6s-1.3 2.5-3.6 3c-2.2.5-4.4-.5-5.3-2.3" stroke="#76b900" stroke-width="1.9" stroke-linecap="round"/><circle cx="12.2" cy="12" r="2.1" fill="#a3e635"/>', ''),
-        'SAM 2.1': sv('<polygon points="12,2.8 20.5,8.2 18.2,18.8 5.8,19.2 3.5,8.8" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="#fbbf24"/>', ''),
-        'SOLIDWORKS': sv('<path d="M12 2.2 3.2 7v10L12 21.8l8.8-4.8V7L12 2.2Z" fill="#e11d48" fill-opacity="0.24" stroke="#f43f5e" stroke-width="1.8"/><path d="M12 21.8V12M3.2 7 12 12l8.8-5" stroke="#fda4af" stroke-width="1.6"/>', ''),
-        'Gazebo Harmonic': sv('<path d="M12 2.2 3.2 7v10L12 21.8l8.8-4.8V7L12 2.2Z" stroke="#f97316" stroke-width="1.8"/><path d="M12 7 7.2 9.8v4.8L12 17.4l4.8-2.8V9.8L12 7Z" fill="rgba(249,115,22,0.28)" stroke="#fbbf24" stroke-width="1.5"/>', ''),
-        'ESP32-S3': sv('<rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="rgba(239,68,68,0.2)" stroke="#ef4444" stroke-width="1.8"/><rect x="8.8" y="8.8" width="6.4" height="6.4" rx="1" fill="#f59e0b"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>', ''),
-        'LVGL': sv('<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="rgba(20,184,166,0.16)" stroke="#34d399" stroke-width="1.8"/><path d="M7.5 14.5a4.5 4.5 0 0 1 9 0" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14.5" r="1.5" fill="#34d399"/>', ''),
-        'FreeRTOS': sv('<circle cx="12" cy="12" r="8.8" fill="rgba(245,158,11,0.15)" stroke="#fbbf24" stroke-width="1.8"/><path d="M12 7v5.2l3.6 2.3" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>', ''),
-        'Unitronics PLC': sv('<rect x="2.5" y="4" width="19" height="16" rx="3" fill="rgba(163,230,53,0.14)" stroke="#a3e635" stroke-width="1.8"/><path d="M6.5 9h4v6h-4zM14.8 9v6M12.8 12h4" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>', ''),
-        'CUDA': sv('<rect x="2.5" y="4" width="19" height="16" rx="3" fill="rgba(132,204,22,0.16)" stroke="#84cc16" stroke-width="1.8"/><path d="M6.5 9h4.2v6H6.5zM14 9h3.5M14 12h3.5M14 15h3.5" stroke="#bef264" stroke-width="1.8" stroke-linecap="round"/>', ''),
-        'MediaPipe': sv('<path d="M12 3.5v8.5m0 0-4.8 6m4.8-6 4.8 6M6 8.2l6 3.8 6-3.8" stroke="#06b6d4" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="3.5" r="2" fill="#34d399"/><circle cx="6" cy="8.2" r="1.8" fill="#fbbf24"/><circle cx="18" cy="8.2" r="1.8" fill="#fbbf24"/>', ''),
-        'STM32 & FPGA': sv('<rect x="4.5" y="4.5" width="15" height="15" rx="2.5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8"/><path d="M8.5 8.5h7v7h-7z" fill="#0ea5e9"/>', ''),
-        'OPC-UA & MQTT': sv('<circle cx="6" cy="12" r="2.6" fill="rgba(20,184,166,0.22)" stroke="#14b8a6" stroke-width="1.8"/><circle cx="18" cy="6.5" r="2.6" fill="rgba(245,158,11,0.22)" stroke="#fbbf24" stroke-width="1.8"/><circle cx="18" cy="17.5" r="2.6" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.8"/><path d="M8.5 11l7-3.5M8.5 13l7 3.5" stroke="#94a3b8" stroke-width="1.7"/>', ''),
-        'Odoo ERP / MES': sv('<circle cx="7.5" cy="12" r="3.4" stroke="#a855f7" stroke-width="2"/><circle cx="16.5" cy="12" r="3.4" stroke="#c084fc" stroke-width="2"/><path d="M10.9 12h2.2" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>', ''),
-        'Siemens TIA': sv('<rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="rgba(0,153,153,0.18)" stroke="#00b5b5" stroke-width="1.8"/><path d="M7 9.5h10M7 14.5h6M16 14.5h1" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>', '')
+      const BRAND_LOGOS = {
+        'NVIDIA Jetson': brandImg(`${SI}nvidia/76B900`, 'NVIDIA Jetson'),
+        'SAM 2.1': brandImg(`${SI}meta/0081FB`, 'Meta AI'),
+        'SOLIDWORKS': brandImg(`${SI}dassaultsystemes/E11D48`, 'Dassault Systèmes SOLIDWORKS'),
+        'Gazebo Harmonic': brandImg('https://avatars.githubusercontent.com/u/105995679?s=200&v=4', 'Gazebo'),
+        'ESP32-S3': brandImg(`${SI}espressif/E7352C`, 'Espressif ESP32-S3'),
+        'LVGL': brandImg('https://avatars.githubusercontent.com/u/44524047?s=200&v=4', 'LVGL'),
+        'FreeRTOS': brandImg('https://avatars.githubusercontent.com/u/56561174?s=200&v=4', 'FreeRTOS'),
+        'Unitronics PLC': brandImg('https://www.google.com/s2/favicons?domain=unitronicsplc.com&sz=128', 'Unitronics PLC'),
+        'CUDA': brandImg(`${SI}nvidia/76B900`, 'NVIDIA CUDA'),
+        'MediaPipe': brandImg(`${SI}google/4285F4`, 'Google MediaPipe'),
+        'STM32 & FPGA': brandImg(`${SI}stmicroelectronics/38BDF8`, 'STMicroelectronics'),
+        'OPC-UA & MQTT': brandImg(`${SI}eclipsemosquitto/38BDF8`, 'Eclipse Mosquitto MQTT'),
+        'Odoo ERP / MES': brandImg(`${SI}odoo/A855F7`, 'Odoo'),
+        'Siemens TIA': brandImg(`${SI}siemens/00B5B5`, 'Siemens')
       };
 
       const SKILLS_DATA = [
-        { name: 'NVIDIA Jetson', cat: 'ai', lvl: '95%', icon: INLINE_MARKS['NVIDIA Jetson'], en: 'Edge AI, TensorRT & DeepStream', fr: 'IA embarquée, TensorRT & DeepStream' },
+        { name: 'NVIDIA Jetson', cat: 'ai', lvl: '95%', icon: BRAND_LOGOS['NVIDIA Jetson'], en: 'Edge AI, TensorRT & DeepStream', fr: 'IA embarquée, TensorRT & DeepStream' },
         { name: 'PyTorch', cat: 'ai', lvl: '93%', devicon: 'pytorch/pytorch-original.svg', en: 'Deep learning & distillation', fr: 'Deep learning & distillation' },
         { name: 'OpenCV', cat: 'ai', lvl: '95%', devicon: 'opencv/opencv-original.svg', en: 'Image & video pipelines', fr: 'Traitement d’images temps réel' },
-        { name: 'SAM 2.1 & DINOv2', cat: 'ai', lvl: '89%', icon: INLINE_MARKS['SAM 2.1'], en: 'Foundation segmentation models', fr: 'Modèles fondation vision' },
+        { name: 'SAM 2.1 & DINOv2', cat: 'ai', lvl: '89%', icon: BRAND_LOGOS['SAM 2.1'], en: 'Foundation segmentation models', fr: 'Modèles fondation vision' },
         { name: 'TensorFlow', cat: 'ai', lvl: '85%', devicon: 'tensorflow/tensorflow-original.svg', en: 'TFLite FP16 edge models', fr: 'Modèles TFLite FP16 embarqués' },
         { name: 'ROS 2 Jazzy', cat: 'robotics', lvl: '92%', devicon: 'ros/ros-original.svg', en: 'Robotic nodes, TF2 & control', fr: 'Robotique, TF2 & ros2_control' },
-        { name: 'Gazebo Harmonic', cat: 'robotics', lvl: '90%', icon: INLINE_MARKS['Gazebo Harmonic'], en: '3D PBR physics digital twins', fr: 'Simulation physique 3D PBR' },
-        { name: 'SOLIDWORKS', cat: 'robotics', lvl: '94%', icon: INLINE_MARKS['SOLIDWORKS'], en: 'CSWA 3D CAD & ISO A3 plans', fr: 'CAO 3D CSWA & plans ISO A3' },
+        { name: 'Gazebo Harmonic', cat: 'robotics', lvl: '90%', icon: BRAND_LOGOS['Gazebo Harmonic'], en: '3D PBR physics digital twins', fr: 'Simulation physique 3D PBR' },
+        { name: 'SOLIDWORKS', cat: 'robotics', lvl: '94%', icon: BRAND_LOGOS['SOLIDWORKS'], en: 'CSWA 3D CAD & ISO A3 plans', fr: 'CAO 3D CSWA & plans ISO A3' },
         { name: 'MATLAB / Simulink', cat: 'robotics', lvl: '89%', devicon: 'matlab/matlab-original.svg', en: 'Control loops, vision & modeling', fr: 'Asservissement, vision & modélisation' },
-        { name: 'MediaPipe', cat: 'ai', lvl: '91%', icon: INLINE_MARKS['MediaPipe'], en: 'Touchless 5-DOF hand teleop', fr: 'Téléopération sans contact' },
-        { name: 'ESP32-S3', cat: 'embedded', lvl: '94%', icon: INLINE_MARKS['ESP32-S3'], en: 'ESP-IDF, UART/JSON & Wi-Fi', fr: 'ESP-IDF, UART/JSON & Wi-Fi' },
+        { name: 'MediaPipe', cat: 'ai', lvl: '91%', icon: BRAND_LOGOS['MediaPipe'], en: 'Touchless 5-DOF hand teleop', fr: 'Téléopération sans contact' },
+        { name: 'ESP32-S3', cat: 'embedded', lvl: '94%', icon: BRAND_LOGOS['ESP32-S3'], en: 'ESP-IDF, UART/JSON & Wi-Fi', fr: 'ESP-IDF, UART/JSON & Wi-Fi' },
         { name: 'Raspberry Pi 4', cat: 'embedded', lvl: '95%', devicon: 'raspberrypi/raspberrypi-original.svg', en: 'ARM NEON on-device inference', fr: 'Inférence embarquée ARM NEON' },
-        { name: 'LVGL / SquareLine', cat: 'embedded', lvl: '92%', icon: INLINE_MARKS['LVGL'], en: '30 FPS industrial touch HMIs', fr: 'Interfaces tactiles 30 FPS' },
-        { name: 'FreeRTOS', cat: 'embedded', lvl: '88%', icon: INLINE_MARKS['FreeRTOS'], en: 'Deterministic real-time tasks', fr: 'OS temps réel déterministe' },
-        { name: 'Unitronics PLC', cat: 'embedded', lvl: '90%', icon: INLINE_MARKS['Unitronics PLC'], en: 'UniLogic, GRAFCET & factory I/O', fr: 'UniLogic, GRAFCET & E/S usine' },
-        { name: 'Siemens TIA / SCADA', cat: 'embedded', lvl: '86%', icon: INLINE_MARKS['Siemens TIA'], en: 'Industrial PLC & plant supervision', fr: 'Automates Siemens & supervision SCADA' },
-        { name: 'OPC-UA & MQTT', cat: 'embedded', lvl: '91%', icon: INLINE_MARKS['OPC-UA & MQTT'], en: 'IIoT telemetry & machine protocols', fr: 'Télémétrie IIoT & protocoles usine' },
+        { name: 'LVGL / SquareLine', cat: 'embedded', lvl: '92%', icon: BRAND_LOGOS['LVGL'], en: '30 FPS industrial touch HMIs', fr: 'Interfaces tactiles 30 FPS' },
+        { name: 'FreeRTOS', cat: 'embedded', lvl: '88%', icon: BRAND_LOGOS['FreeRTOS'], en: 'Deterministic real-time tasks', fr: 'OS temps réel déterministe' },
+        { name: 'Unitronics PLC', cat: 'embedded', lvl: '90%', icon: BRAND_LOGOS['Unitronics PLC'], en: 'UniLogic, GRAFCET & factory I/O', fr: 'UniLogic, GRAFCET & E/S usine' },
+        { name: 'Siemens TIA / SCADA', cat: 'embedded', lvl: '86%', icon: BRAND_LOGOS['Siemens TIA'], en: 'Industrial PLC & plant supervision', fr: 'Automates Siemens & supervision SCADA' },
+        { name: 'OPC-UA & MQTT', cat: 'embedded', lvl: '91%', icon: BRAND_LOGOS['OPC-UA & MQTT'], en: 'IIoT telemetry & machine protocols', fr: 'Télémétrie IIoT & protocoles usine' },
         { name: 'Node-RED & Grafana', cat: 'embedded', lvl: '88%', devicon: 'grafana/grafana-original.svg', en: 'Real-time IIoT factory dashboards', fr: 'Tableaux de bord IIoT temps réel' },
-        { name: 'STM32 & FPGA', cat: 'embedded', lvl: '84%', icon: INLINE_MARKS['STM32 & FPGA'], en: 'Low-level MCU & logic design', fr: 'Microcontrôleurs & logique' },
-        { name: 'Odoo ERP / MES', cat: 'code', lvl: '86%', icon: INLINE_MARKS['Odoo ERP / MES'], en: 'Integrated smart manufacturing', fr: 'Systèmes ERP / MES de production' },
+        { name: 'STM32 & FPGA', cat: 'embedded', lvl: '84%', icon: BRAND_LOGOS['STM32 & FPGA'], en: 'Low-level MCU & logic design', fr: 'Microcontrôleurs & logique' },
+        { name: 'Odoo ERP / MES', cat: 'code', lvl: '86%', icon: BRAND_LOGOS['Odoo ERP / MES'], en: 'Integrated smart manufacturing', fr: 'Systèmes ERP / MES de production' },
         { name: 'Python', cat: 'code', lvl: '96%', devicon: 'python/python-original.svg', en: 'AI, robotics & automation', fr: 'IA, robotique & automatisation' },
         { name: 'C / C++', cat: 'code', lvl: '90%', devicon: 'cplusplus/cplusplus-original.svg', en: 'Firmware & NCNN Vulkan', fr: 'Firmware embarqué & NCNN C++' },
-        { name: 'CUDA & TensorRT', cat: 'ai', lvl: '89%', icon: INLINE_MARKS['CUDA'], en: 'FP16 GPU & WebGPU inference', fr: 'Accélération GPU & TensorRT' },
+        { name: 'CUDA & TensorRT', cat: 'ai', lvl: '89%', icon: BRAND_LOGOS['CUDA'], en: 'FP16 GPU & WebGPU inference', fr: 'Accélération GPU & TensorRT' },
         { name: 'FastAPI & Docker', cat: 'code', lvl: '87%', devicon: 'docker/docker-original.svg', en: 'Inference APIs & containers', fr: 'APIs d’inférence & conteneurs' },
         { name: 'Linux & Git', cat: 'code', lvl: '92%', devicon: 'linux/linux-original.svg', en: 'WSL 2, Ubuntu & CI workflows', fr: 'Ubuntu, WSL 2 & Git/GitHub' }
       ];
@@ -5319,39 +5320,42 @@
         lightbox.classList.add('open');
       });
 
-      // Mini icons for ribbon and project tags
+      // Real official mini brand icons for ribbon and project tags
       const MINI_ICONS = {
         'Python': `<img class="ti-svg" src="${DEVICON}python/python-original.svg" alt="" />`,
         'PyTorch': `<img class="ti-svg" src="${DEVICON}pytorch/pytorch-original.svg" alt="" />`,
         'TensorFlow': `<img class="ti-svg" src="${DEVICON}tensorflow/tensorflow-original.svg" alt="" />`,
         'OpenCV': `<img class="ti-svg" src="${DEVICON}opencv/opencv-original.svg" alt="" />`,
         'ROS 2': `<img class="ti-svg" src="${DEVICON}ros/ros-original.svg" alt="" />`,
+        'RViz': `<img class="ti-svg" src="${DEVICON}ros/ros-original.svg" alt="" />`,
+        'Xacro': `<img class="ti-svg" src="${DEVICON}ros/ros-original.svg" alt="" />`,
         'Raspberry Pi': `<img class="ti-svg" src="${DEVICON}raspberrypi/raspberrypi-original.svg" alt="" />`,
         'C / C++': `<img class="ti-svg" src="${DEVICON}cplusplus/cplusplus-original.svg" alt="" />`,
         'FastAPI': `<img class="ti-svg" src="${DEVICON}fastapi/fastapi-original.svg" alt="" />`,
         'Docker': `<img class="ti-svg" src="${DEVICON}docker/docker-original.svg" alt="" />`,
-        'NVIDIA Jetson': sv('<rect x="3" y="3" width="18" height="18" rx="4" stroke="#76b900" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="#a3e635"/>'),
-        'OPC-UA': sv('<circle cx="6" cy="12" r="2.2" fill="#14b8a6"/><circle cx="18" cy="7" r="2.2" fill="#fbbf24"/><circle cx="18" cy="17" r="2.2" fill="#38bdf8"/><path d="M8 11l8-3M8 13l8 3" stroke="#94a3b8" stroke-width="1.6"/>'),
-        'YOLOv11': sv('<rect x="3" y="3" width="18" height="18" rx="4" stroke="#34d399" stroke-width="2"/><circle cx="12" cy="12" r="3.4" stroke="#f59e0b" stroke-width="2"/>'),
-        'SAM 2.1': sv('<polygon points="12,3 20,8 18,18 6,19 4,9" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="#f59e0b"/>'),
-        'DINOv2': sv('<rect x="3" y="3" width="7" height="7" rx="1.5" fill="#a855f7"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#38bdf8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="#34d399"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#f59e0b"/>'),
-        'SOLIDWORKS': sv('<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="#f43f5e" stroke-width="2"/>'),
-        'Gazebo': sv('<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="#f97316" stroke-width="2"/>'),
-        'ESP32-S3': sv('<rect x="5" y="5" width="14" height="14" rx="2" stroke="#ef4444" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="#f59e0b"/>'),
-        'LVGL': sv('<rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#34d399" stroke-width="2"/><path d="M8 14a4 4 0 0 1 8 0" stroke="#f59e0b" stroke-width="2"/>'),
-        'FreeRTOS': sv('<circle cx="12" cy="12" r="8.5" stroke="#fbbf24" stroke-width="2"/><path d="M12 7v5l3.5 2.5" stroke="#34d399" stroke-width="2"/>'),
-        'Unitronics': sv('<rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#a3e635" stroke-width="2"/>'),
-        'MediaPipe': sv('<path d="M12 3v9m0 0-5 6m5-6 5 6" stroke="#06b6d4" stroke-width="2"/>'),
-        'CUDA': sv('<rect x="3" y="4" width="18" height="16" rx="3" stroke="#84cc16" stroke-width="2"/>'),
-        'ONNX': sv('<circle cx="6" cy="12" r="2.2" fill="#14b8a6"/><circle cx="18" cy="6" r="2.2" fill="#38bdf8"/><circle cx="18" cy="18" r="2.2" fill="#f59e0b"/><path d="M8 11l8-4M8 13l8 4" stroke="#14b8a6" stroke-width="1.8"/>'),
-        'default': sv('<circle cx="12" cy="12" r="4.5" stroke="#f59e0b" stroke-width="2"/>')
+        'NVIDIA Jetson': brandImg(`${SI}nvidia/76B900`, '', 'ti-svg'),
+        'CUDA': brandImg(`${SI}nvidia/76B900`, '', 'ti-svg'),
+        'OPC-UA': brandImg(`${SI}eclipsemosquitto/38BDF8`, '', 'ti-svg'),
+        'MQTT': brandImg(`${SI}eclipsemosquitto/38BDF8`, '', 'ti-svg'),
+        'YOLOv11': brandImg(`${SI}ultralytics/38BDF8`, '', 'ti-svg'),
+        'Roboflow': brandImg(`${SI}roboflow/A855F7`, '', 'ti-svg'),
+        'SAM 2.1': brandImg(`${SI}meta/0081FB`, '', 'ti-svg'),
+        'DINOv2': brandImg(`${SI}meta/0081FB`, '', 'ti-svg'),
+        'SOLIDWORKS': brandImg(`${SI}dassaultsystemes/E11D48`, '', 'ti-svg'),
+        'Gazebo': brandImg('https://avatars.githubusercontent.com/u/105995679?s=200&v=4', '', 'ti-svg'),
+        'ESP32-S3': brandImg(`${SI}espressif/E7352C`, '', 'ti-svg'),
+        'LVGL': brandImg('https://avatars.githubusercontent.com/u/44524047?s=200&v=4', '', 'ti-svg'),
+        'FreeRTOS': brandImg('https://avatars.githubusercontent.com/u/56561174?s=200&v=4', '', 'ti-svg'),
+        'Unitronics': brandImg('https://www.google.com/s2/favicons?domain=unitronicsplc.com&sz=128', '', 'ti-svg'),
+        'MediaPipe': brandImg(`${SI}google/4285F4`, '', 'ti-svg'),
+        'ONNX': brandImg(`${SI}onnx/34D399`, '', 'ti-svg')
       };
 
       $$('[data-tech], .tech-tag').forEach(el => {
         if (el.tagName === 'A') return;
         const label = el.dataset.tech || el.textContent.trim();
-        const k = Object.keys(MINI_ICONS).find(x => x !== 'default' && label.toLowerCase().includes(x.toLowerCase()));
-        el.insertAdjacentHTML('afterbegin', k ? MINI_ICONS[k] : MINI_ICONS.default);
+        const k = Object.keys(MINI_ICONS).find(x => label.toLowerCase().includes(x.toLowerCase()));
+        if (k) el.insertAdjacentHTML('afterbegin', MINI_ICONS[k]);
       });
 
       /* =========================================================
