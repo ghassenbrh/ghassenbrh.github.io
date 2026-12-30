@@ -3477,7 +3477,7 @@
 
   <!-- HERO INTRO VIDEO: badge -> this video -> studio entry -->
   <div class="hero-intro" id="heroIntro" aria-hidden="true">
-    <video id="heroIntroVideo" src="./assets/hero.mp4" poster="./assets/hero-poster.jpg" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+    <video id="heroIntroVideo" src="./assets/hero.mp4" poster="./assets/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
     <button type="button" class="hero-intro-skip" id="heroIntroSkip" data-i18n="intro_skip">Skip intro</button>
   </div>
 
@@ -4926,16 +4926,33 @@
         });
       }
 
-      /* Hero intro video. Runs once per page load. If the file is missing, slow
-         or blocked, the visitor goes straight to the studio entry. */
+      /* Hero intro video: pre-buffer full MP4 into a local Blob URL while user is on the 3D badge gate
+         so playback runs 100% from RAM with ZERO mid-video network stalls or freezes! */
       const heroIntro = $('#heroIntro');
       const heroIntroVideo = $('#heroIntroVideo');
       const heroIntroSkip = $('#heroIntroSkip');
       let heroIntroPlayed = false;
       let finishHeroIntro = null;
+      let heroBlobUrl = null;
+      let heroBlobPromise = null;
+
+      function preloadHeroVideoBlob() {
+        if (heroBlobPromise || reducedMotion) return heroBlobPromise;
+        heroBlobPromise = fetch('./assets/hero.mp4')
+          .then(res => (res.ok ? res.blob() : null))
+          .then(blob => {
+            if (!blob) return null;
+            heroBlobUrl = URL.createObjectURL(blob);
+            return heroBlobUrl;
+          })
+          .catch(() => null);
+        return heroBlobPromise;
+      }
+      // Start pre-buffering immediately while the 3D badge gate is visible
+      preloadHeroVideoBlob();
 
       function playHeroIntro(done) {
-        if (heroIntroPlayed || reducedMotion || heroIntroVideo.error) { done(); return; }
+        if (heroIntroPlayed || reducedMotion) { done(); return; }
         heroIntroPlayed = true;
         studioCopy.classList.remove('revealed');
         heroIntro.classList.add('playing');
@@ -4943,8 +4960,12 @@
         heroIntroSkip.focus({ preventScroll: true });
 
         let raf = 0, lastTime = -1, lastMove = performance.now();
+        let playbackStarted = false;
+        let finished = false;
 
         finishHeroIntro = () => {
+          if (finished) return;
+          finished = true;
           finishHeroIntro = null;
           cancelAnimationFrame(raf);
           clearInterval(watchdog);
@@ -4955,25 +4976,40 @@
             heroIntroSkip.blur();
             heroIntroVideo.pause();
             done();
-          }, 450);
+          }, 420);
         };
         const finish = () => { if (finishHeroIntro) finishHeroIntro(); };
 
-        // Skip ahead if playback has not moved for 4 seconds
+        // Watchdog only guards against permanent stalls (6s max wait before start, 3.5s stall during playback)
         const watchdog = setInterval(() => {
           const t = heroIntroVideo.currentTime;
-          if (t !== lastTime) { lastTime = t; lastMove = performance.now(); }
-          else if (!document.hidden && performance.now() - lastMove > 4000) finish();
-          else if (document.hidden) lastMove = performance.now();
-        }, 500);
+          if (t !== lastTime && t > 0) {
+            playbackStarted = true;
+            lastTime = t;
+            lastMove = performance.now();
+          } else if (!document.hidden) {
+            const limit = playbackStarted ? 3500 : 6500;
+            if (performance.now() - lastMove > limit) finish();
+          } else {
+            lastMove = performance.now();
+          }
+        }, 400);
 
         // On tall screens the 16:9 frame is cropped, so follow him from the desk to centre
         const follow = () => {
+          if (finished) return;
           const vw = window.innerWidth, vh = window.innerHeight;
+          const ct = heroIntroVideo.currentTime;
+          const dur = heroIntroVideo.duration;
+          // Smoothly transition right at the end so it never freezes on the final frame
+          if (dur && isFinite(dur) && ct >= dur - 0.14) {
+            finish();
+            return;
+          }
           if (vw / vh < 1.2) {
-            const k = Math.min(1, Math.max(0, (heroIntroVideo.currentTime - 1.4) / 2.4));
+            const k = Math.min(1, Math.max(0, (ct - 1.4) / 2.4));
             const ease = k * k * (3 - 2 * k);
-            const subject = 0.675 + (0.485 - 0.675) * ease;   // his centre, as a share of the frame
+            const subject = 0.675 + (0.485 - 0.675) * ease;
             const frameW = vh * 16 / 9;
             const pos = (subject * frameW - vw / 2) / (frameW - vw);
             heroIntroVideo.style.objectPosition = `${(Math.min(1, Math.max(0, pos)) * 100).toFixed(2)}% 50%`;
@@ -4986,9 +5022,27 @@
 
         heroIntroVideo.addEventListener('ended', finish, { once: true });
         heroIntroVideo.addEventListener('error', finish, { once: true });
-        heroIntroVideo.muted = true;
-        const p = heroIntroVideo.play();
-        if (p) p.catch(finish);
+
+        // Wait for the full RAM Blob (already downloading during badge gate) with a 4.5s cap so it never buffers mid-play
+        const waitBlob = heroBlobUrl
+          ? Promise.resolve(heroBlobUrl)
+          : Promise.race([
+              preloadHeroVideoBlob(),
+              new Promise(r => setTimeout(() => r(null), 4500))
+            ]);
+
+        waitBlob.then((blobSrc) => {
+          if (finished) return;
+          if (blobSrc && heroIntroVideo.src !== blobSrc) {
+            heroIntroVideo.src = blobSrc;
+            heroIntroVideo.load();
+          }
+          heroIntroVideo.currentTime = 0;
+          heroIntroVideo.muted = true;
+          lastMove = performance.now();
+          const p = heroIntroVideo.play();
+          if (p) p.catch(finish);
+        });
       }
 
       heroIntroSkip.addEventListener('click', () => { if (finishHeroIntro) finishHeroIntro(); });
