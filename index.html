@@ -3332,7 +3332,7 @@
       .nav-shell { padding: 6px 8px 6px 11px; border-radius: 14px; gap: 4px; }
       .brand-name { font-size: 0.82rem; letter-spacing: -0.03em; }
       .nav-controls { gap: 4px; }
-      #reopenBadgeBtn { display: none; }
+      #reopenBadgeBtn, #replayIntroBtn { display: none; }
       .music-btn { height: 30px; padding: 0 7px; font-size: 0.62rem; gap: 4px; }
       .icon-btn, .burger-btn { width: 30px; height: 30px; flex-shrink: 0; }
       .lang-switch { padding: 2px; }
@@ -3477,7 +3477,7 @@
 
   <!-- HERO INTRO VIDEO: badge -> this video -> studio entry -->
   <div class="hero-intro" id="heroIntro" aria-hidden="true">
-    <video id="heroIntroVideo" src="./assets/hero.mp4" poster="./assets/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    <video id="heroIntroVideo" src="./assets/hero.mp4?v=2" poster="./assets/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
     <button type="button" class="hero-intro-skip" id="heroIntroSkip" data-i18n="intro_skip">Skip intro</button>
   </div>
 
@@ -3509,6 +3509,11 @@
         </nav>
 
         <div class="nav-controls">
+          <button type="button" class="music-btn" id="replayIntroBtn" title="Replay Intro Video">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span class="desktop-only" data-i18n="nav_intro">INTRO</span>
+          </button>
+
           <button type="button" class="music-btn" id="reopenBadgeBtn" title="Open 3D Hanging ID Badge">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1.2-1.5 2.6-2 4-2s2.8.5 4 2"/></svg>
             <span class="desktop-only">ID PASS</span>
@@ -3548,6 +3553,7 @@
         <a href="#expertise" data-i18n="nav_stack">Skills</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
         <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:6px;">
+          <button type="button" class="hire-pill" id="mobileIntroBtn" style="background:var(--gold-soft); color:var(--gold-bright); border:1px solid var(--border-strong);">▶ INTRO</button>
           <button type="button" class="hire-pill" id="mobileBadgeBtn" style="background:var(--surface-elevated); color:var(--text); border:1px solid var(--border);">ID PASS</button>
           <a href="./CV_Ghassen_Ben_Rhouma_ENG.pdf" download class="hire-pill">CV (EN) ↓</a>
           <a href="./CV_Ghassen_Ben_Rhouma_FR.pdf" download class="hire-pill" style="background:var(--accent); color:#04120e;">CV (FR) ↓</a>
@@ -4938,7 +4944,7 @@
 
       function preloadHeroVideoBlob() {
         if (heroBlobPromise || reducedMotion) return heroBlobPromise;
-        heroBlobPromise = fetch('./assets/hero.mp4')
+        heroBlobPromise = fetch('./assets/hero.mp4?v=2')
           .then(res => (res.ok ? res.blob() : null))
           .then(blob => {
             if (!blob) return null;
@@ -4955,6 +4961,7 @@
         if (heroIntroPlayed || reducedMotion) { done(); return; }
         heroIntroPlayed = true;
         studioCopy.classList.remove('revealed');
+        heroIntro.classList.remove('ending');
         heroIntro.classList.add('playing');
         heroIntro.setAttribute('aria-hidden', 'false');
         heroIntroSkip.focus({ preventScroll: true });
@@ -5046,6 +5053,26 @@
       }
 
       heroIntroSkip.addEventListener('click', () => { if (finishHeroIntro) finishHeroIntro(); });
+
+      function replayHeroIntro() {
+        if (gateActive || finishHeroIntro) return;
+        heroIntroPlayed = false;
+        document.body.classList.add('gate-open');
+        playHeroIntro(() => {
+          document.body.classList.remove('gate-open');
+          playStudioIntro();
+        });
+      }
+
+      const replayIntroBtn = $('#replayIntroBtn');
+      if (replayIntroBtn) replayIntroBtn.addEventListener('click', replayHeroIntro);
+      const mobileIntroBtn = $('#mobileIntroBtn');
+      if (mobileIntroBtn) {
+        mobileIntroBtn.addEventListener('click', () => {
+          $('#mobileDrawer').classList.remove('open');
+          replayHeroIntro();
+        });
+      }
 
       enterStudioBtn.addEventListener('click', () => dismissGateAndEnter(true));
 
