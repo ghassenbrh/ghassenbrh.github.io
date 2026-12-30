@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Mona+Sans:wdth,wght@100..125,500..900&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
@@ -87,13 +87,13 @@
     }
 
     :root {
-      --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-grotesk: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --radius-xl: 12px;
-      --radius-lg: 10px;
-      --radius-md: 8px;
+      --font-display: 'Mona Sans', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-grotesk: 'Mona Sans', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+      --radius-xl: 16px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -115,10 +115,20 @@
       font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.62;
+      line-height: 1.6;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    h1, h2, h3, h4, .studio-headline, .sec-title, .about-heading, .stack-title, .journey-role, .honor-title {
+      font-family: var(--font-display);
+      font-stretch: 110%;
+      text-wrap: balance;
+      text-transform: none !important;
+      letter-spacing: -0.04em;
     }
 
     body.gate-open {
@@ -126,8 +136,98 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    button { font: inherit; color: inherit; background: none; border: none; }
     img { max-width: 100%; display: block; }
+
+    /* =========================================================
+       BESPOKE MODERN PRECISION CURSOR (Desktop Fine Pointer)
+       Vector sleek pointer + liquid trailing aura + context badges
+       ========================================================= */
+    @media (hover: hover) and (pointer: fine) {
+      html, body, a, button, [role="button"], .walk-actor-box, .cert-accordion-card, .stack-visual img {
+        cursor: none !important;
+      }
+    }
+
+    .custom-cursor-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10005;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cursor-arrow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+      filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.55));
+      transition: opacity 0.2s;
+      z-index: 2;
+    }
+
+    .cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18), rgba(20, 184, 166, 0.08) 65%, transparent 100%);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform, width, height;
+      transition:
+        width 0.28s var(--ease-out),
+        height 0.28s var(--ease-out),
+        border-radius 0.28s var(--ease-out),
+        background-color 0.25s,
+        border-color 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #070a09;
+      z-index: 1;
+    }
+
+    .cursor-aura.is-link {
+      width: 52px;
+      height: 52px;
+      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(20, 184, 166, 0.16);
+      backdrop-filter: blur(2px);
+    }
+
+    .cursor-aura.is-badge {
+      width: 68px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.92);
+      border-color: #fde68a;
+      color: #070908;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+    }
+
+    .cursor-aura.is-zoom {
+      width: 64px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.92);
+      border-color: #a7f3d0;
+      color: #04120e;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor-layer { display: none !important; }
+    }
 
     ::view-transition-old(root),
     ::view-transition-new(root) {
@@ -358,62 +458,196 @@
     }
 
     /* =========================================================
-       ANIMATED ARCHITECTURAL SIGNAL BACKGROUND + SUBTLE DRIFT GRID
+       KINETIC INTERACTIVE CANVAS BACKGROUND, MOVING GRID & ORBS
        ========================================================= */
-    #studioBgCanvas {
+    #kineticBgCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: -2;
+      z-index: -1;
       pointer-events: none;
+      opacity: 0.88;
+    }
+
+    [data-theme="light"] #kineticBgCanvas {
+      opacity: 0.48;
     }
 
     .ambient-bg {
       position: fixed;
       inset: -64px;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
       background-size: 64px 64px;
-      animation: subtleGridDrift 28s linear infinite;
-      mask-image: radial-gradient(ellipse 92% 85% at 50% 48%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 48%, #000 35%, transparent 100%);
+      animation: kineticGridDrift 16s linear infinite;
+      mask-image: radial-gradient(ellipse 90% 82% at 50% 48%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 48%, #000 35%, transparent 100%);
     }
 
-    @keyframes subtleGridDrift {
+    @keyframes kineticGridDrift {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(64px, 64px, 0); }
     }
 
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.24;
+      will-change: transform;
+    }
+
+    [data-theme="light"] .orb { opacity: 0.14; }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      top: -120px;
+      right: 4%;
+      animation: orbitOrbA 14s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+      bottom: 4%;
+      left: -100px;
+      animation: orbitOrbB 18s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.7), rgba(20, 184, 166, 0.5) 60%, transparent 75%);
+      top: 42%;
+      left: 38%;
+      opacity: 0.15;
+      animation: orbitOrbC 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbitOrbA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-110px, 90px, 0) scale(1.18); }
+      100% { transform: translate3d(60px, 160px, 0) scale(0.94); }
+    }
+    @keyframes orbitOrbB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(130px, -95px, 0) scale(1.2); }
+      100% { transform: translate3d(55px, -170px, 0) scale(0.95); }
+    }
+    @keyframes orbitOrbC {
+      0% { transform: translate3d(-80px, -50px, 0) scale(0.9); }
+      100% { transform: translate3d(110px, 85px, 0) scale(1.22); }
+    }
+
     /* =========================================================
-       CLEAN TYPOGRAPHY REVEAL SYSTEM
+       KINETIC ANIMATED TYPOGRAPHY SYSTEM (3D Flip + Shimmer + Wave)
        ========================================================= */
     .kw-mask {
       display: inline-block;
       overflow: hidden;
       vertical-align: bottom;
+      perspective: 650px;
       padding-bottom: 0.08em;
       margin-bottom: -0.08em;
     }
 
     .kw-in {
       display: inline-block;
-      transform: translate3d(0, 108%, 0);
+      transform: translate3d(0, 118%, -24px) rotateX(-72deg) skewY(5deg);
       opacity: 0;
+      transform-origin: 50% 100%;
       transition:
-        transform 0.68s cubic-bezier(0.19, 1, 0.22, 1),
-        opacity 0.55s ease;
-      transition-delay: calc(var(--wi, 0) * 45ms);
+        transform 0.82s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.6s ease,
+        color 0.25s ease;
+      transition-delay: calc(var(--wi, 0) * 55ms);
       will-change: transform, opacity;
     }
 
     .kinetic-ready.in .kw-in,
     .studio-copy.revealed .kw-in {
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) rotateX(0deg) skewY(0deg);
       opacity: 1;
+    }
+
+    .kw-mask:hover .kw-in {
+      transform: translate3d(0, -4px, 0) scale(1.04);
+      color: var(--gold-bright);
+      transition-delay: 0ms;
+      transition-duration: 0.22s;
+    }
+
+    /* Kinetic Outlined Display Stream Banner */
+    .kinetic-stream-bar {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.04), rgba(20, 184, 166, 0.05), rgba(245, 158, 11, 0.04));
+      user-select: none;
+    }
+
+    .kinetic-stream-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      animation: kineticStreamSlide 26s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes kineticStreamSlide {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .kinetic-stream-item {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-stretch: 112%;
+      font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1.2px rgba(245, 158, 11, 0.36);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      transition: color 0.3s, -webkit-text-stroke-color 0.3s, transform 0.3s;
+    }
+
+    [data-theme="light"] .kinetic-stream-item {
+      -webkit-text-stroke: 1.2px rgba(180, 83, 9, 0.38);
+    }
+
+    .kinetic-stream-item:hover {
+      color: var(--gold-bright);
+      -webkit-text-stroke-color: var(--gold-bright);
+      transform: skewX(-6deg) scale(1.03);
+    }
+
+    .kinetic-stream-item i {
+      font-style: normal;
+      font-size: 1rem;
+      color: var(--accent-bright);
+      -webkit-text-stroke: 0;
+      animation: spinStar 7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spinStar {
+      to { transform: rotate(360deg); }
     }
 
     .container {
@@ -2409,68 +2643,164 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     /* =========================================================
-       TRANSLUCENT GLASS-INDUSTRIAL CARDS (Background shows through)
+       UNIFIED BORDERLESS FROSTED GLASS SURFACE SYSTEM
+       (Matches .meta-row soft elevated style — Zero harsh contours!)
        ========================================================= */
     :root,
     [data-theme="dark"] {
-      --card-glass: rgba(15, 19, 27, 0.56);
-      --card-glass-hover: rgba(20, 25, 36, 0.68);
-      --stack-glass: rgba(15, 19, 27, 0.84);
+      --soft-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.062) 0%, rgba(255, 255, 255, 0.022) 100%);
+      --soft-surface-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.098) 0%, rgba(255, 255, 255, 0.038) 100%);
+      --soft-surface-strong: linear-gradient(180deg, rgba(24, 28, 36, 0.9) 0%, rgba(13, 16, 22, 0.92) 100%);
+      --soft-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     [data-theme="light"] {
-      --card-glass: rgba(255, 255, 255, 0.66);
-      --card-glass-hover: rgba(255, 255, 255, 0.82);
-      --stack-glass: rgba(255, 255, 255, 0.88);
+      --soft-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 243, 247, 0.9) 100%);
+      --soft-surface-hover: linear-gradient(180deg, #FFFFFF 0%, rgba(248, 248, 250, 0.98) 100%);
+      --soft-surface-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 245, 248, 0.94) 100%);
+      --soft-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
+    .section-block::before { display: none !important; }
+    .live-status-strip,
+    .tech-ribbon-section,
+    .kinetic-stream-bar,
+    .site-footer {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    .nav-shell,
+    .studio-copy,
+    .about-photo-card,
+    .about-floating-tag,
     .hl-card,
+    .cert-showcase-wrap,
+    .stack-card,
     .tilt-card,
     .journey-card,
     .honor-card,
     .contact-panel,
-    .cert-showcase-wrap {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card-glass);
-      backdrop-filter: blur(12px) saturate(120%);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
-      box-shadow: var(--inner-highlight), var(--shadow-lg);
-      transition: border-color 0.25s ease, transform 0.25s var(--ease-out), background-color 0.25s ease;
+    .meta-row,
+    .floating-audio-dock,
+    .mobile-drawer {
+      border: none !important;
+      border-radius: 16px;
+      background: var(--soft-surface);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
-    /* Sticky project cards: slightly denser so stacked cards stay 100% readable */
-    .stack-card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--stack-glass);
-      backdrop-filter: blur(16px) saturate(125%);
-      -webkit-backdrop-filter: blur(16px) saturate(125%);
-      box-shadow: var(--inner-highlight), var(--shadow-lg);
-      transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+    .nav-shell,
+    .studio-copy,
+    .stack-card,
+    .about-floating-tag,
+    .floating-audio-dock,
+    .mobile-drawer {
+      background: var(--soft-surface-strong);
     }
 
     .hl-card:hover,
     .tilt-card:hover,
     .journey-card:hover,
     .honor-card:hover,
-    .cert-showcase-wrap:hover {
-      border-color: var(--gold);
-      background: var(--card-glass-hover);
+    .meta-row:hover {
+      background: var(--soft-surface-hover);
     }
 
-    .stack-card:hover {
-      border-color: var(--gold);
+    .stack-visual,
+    .journey-media,
+    .honor-img-wrap,
+    .cert-accordion-card,
+    .nav-pills,
+    .skills-tabs,
+    .lang-switch,
+    .music-btn,
+    .icon-btn,
+    .burger-btn,
+    .btn-glass,
+    .social-pill,
+    .project-pill-link,
+    .filter-pill,
+    .ribbon-badge,
+    .sec-kicker,
+    .studio-kicker,
+    .journey-date,
+    .studio-swap-pill,
+    .deck-nav-btn {
+      border: none !important;
+      background: var(--soft-surface);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .honor-img-wrap {
+      border-bottom: none !important;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="light"] .honor-img-wrap {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .btn-glass:hover,
+    .social-pill:hover,
+    .project-pill-link:hover,
+    .filter-pill:hover,
+    .ribbon-badge:hover,
+    .music-btn:hover,
+    .icon-btn:hover,
+    .studio-swap-pill:hover {
+      background: var(--soft-surface-hover);
+    }
+
+    .nav-indicator {
+      border: none !important;
+      background: var(--gold-soft);
+    }
+
+    .hl-card,
+    .journey-card,
+    .honor-card,
+    .stack-card,
+    .cert-showcase-wrap,
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: var(--soft-surface);
+      box-shadow: var(--soft-shadow);
+      transition: transform 0.25s ease-out, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hl-card::before,
+    .journey-card::before,
+    .cert-showcase-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.12), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hl-card:hover::before,
+    .journey-card:hover::before,
+    .cert-showcase-wrap:hover::before {
+      opacity: 1;
+    }
+
+    .stack-top,
+    .hl-top,
+    .cert-active-bar {
+      border-bottom: none !important;
     }
 
     /* =========================================================
        SIGNATURE SECTION DESIGN UPGRADES (JOURNEY ROUTE + ALL SECTIONS)
        ========================================================= */
-    /* 1. Animated Flowing Highway Dashes + Live Route Telemetry HUD in #journey */
     @keyframes roadDashFlow {
       from { stroke-dashoffset: 0; }
       to { stroke-dashoffset: -56; }
@@ -2486,15 +2816,13 @@
       gap: 10px;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-glass);
-      backdrop-filter: blur(12px) saturate(120%);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      background: var(--soft-surface);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(12px);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--text);
     }
 
@@ -2503,7 +2831,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--gold-bright);
-      box-shadow: 0 0 10px var(--gold);
+      box-shadow: 0 0 12px var(--gold);
       animation: pulseBeacon 1.8s ease-in-out infinite;
     }
 
@@ -2512,15 +2840,62 @@
       50% { transform: scale(1.45); opacity: 0.55; }
     }
 
-    .journey-node {
-      position: relative;
-    }
+    .journey-node { position: relative; }
 
     .journey-node.reached .journey-card {
-      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 22px 52px -18px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(251, 191, 36, 0.22);
     }
 
-    /* 2. Honors Inspect Pill on Hover */
+    .about-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 25% 20%, rgba(245, 158, 11, 0.22), transparent 55%),
+                  radial-gradient(circle at 80% 85%, rgba(20, 184, 166, 0.2), transparent 55%);
+      filter: blur(22px);
+      z-index: -1;
+      opacity: 0.75;
+      transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+    }
+
+    .about-photo-wrap:hover::before { opacity: 1; transform: scale(1.04); }
+
+    .skill-tile:hover .skill-logo-box {
+      filter: drop-shadow(0 8px 18px rgba(245, 158, 11, 0.35));
+    }
+
+    .stack-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.055) 50%, transparent 100%);
+      transform: skewX(-18deg);
+      transition: left 0.85s var(--ease-out);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stack-card:hover::before { left: 145%; }
+
+    .honor-card { position: relative; overflow: hidden; }
+
+    .honor-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.14), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .honor-card:hover::before { opacity: 1; }
+
     .honor-img-wrap::after {
       content: "INSPECT ↗";
       position: absolute;
@@ -2528,8 +2903,8 @@
       bottom: 12px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(10, 12, 16, 0.88);
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(10, 12, 16, 0.84);
+      backdrop-filter: blur(8px);
       color: #fbbf24;
       font-family: var(--font-mono);
       font-size: 0.64rem;
@@ -2537,90 +2912,93 @@
       letter-spacing: 0.08em;
       opacity: 0;
       transform: translateY(8px);
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+      transition: opacity 0.28s ease, transform 0.28s var(--ease-out);
       pointer-events: none;
     }
 
-    .honor-card:hover .honor-img-wrap::after {
-      opacity: 1;
-      transform: translateY(0);
+    .honor-card:hover .honor-img-wrap::after { opacity: 1; transform: translateY(0); }
+
+    .contact-panel { overflow: hidden; }
+
+    .contact-panel::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      top: -120px;
+      right: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14), rgba(20, 184, 166, 0.08) 45%, transparent 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      animation: orbitOrbA 12s ease-in-out infinite alternate;
     }
 
     .meta-row {
-      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+      transition: transform 0.24s var(--ease-out), background 0.24s ease;
     }
 
-    .meta-row:hover {
-      transform: translateX(4px);
-      border-color: var(--gold);
-    }
+    .meta-row:hover { transform: translateX(5px); }
 
     /* =========================================================
-       CLEAN SCROLL-DRIVEN TELEMETRY RAILS PER SECTION
+       UNIQUE SCROLL-DRIVEN SIGNATURE ANIMATIONS PER SECTION
        ========================================================= */
-    /* A. ABOUT — Scroll-Drawn Engineering Circuit Rail + Staggered Pillar Cascade */
-    .about-circuit-rail {
-      width: 100%;
-      height: 28px;
-      margin: 6px 0 18px;
-      overflow: visible;
-    }
+    .about-circuit-rail { width: 100%; height: 28px; margin: 6px 0 18px; overflow: visible; }
 
     .about-highlights .hl-card {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition:
-        opacity 0.55s var(--ease-out),
-        transform 0.55s var(--ease-out),
-        border-color 0.25s ease;
+      transform: translate3d(0, 26px, 0) scale(0.96);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out), background 0.25s ease;
     }
 
-    .about-highlights.in .hl-card {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
+    .about-highlights.in .hl-card { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    .about-highlights.in .hl-card:nth-child(1) { transition-delay: 0.06s; }
+    .about-highlights.in .hl-card:nth-child(2) { transition-delay: 0.16s; }
+    .about-highlights.in .hl-card:nth-child(3) { transition-delay: 0.26s; }
+    .about-highlights.in .hl-card:nth-child(4) { transition-delay: 0.36s; }
 
-    .about-highlights.in .hl-card:nth-child(1) { transition-delay: 0.05s; }
-    .about-highlights.in .hl-card:nth-child(2) { transition-delay: 0.12s; }
-    .about-highlights.in .hl-card:nth-child(3) { transition-delay: 0.19s; }
-    .about-highlights.in .hl-card:nth-child(4) { transition-delay: 0.26s; }
-
-    /* B. SKILLS — Scroll-Linked Progress Bar */
-    .skills-scan-wrap {
-      position: relative;
-    }
+    .skills-scan-wrap { position: relative; }
 
     .skills-scan-bar {
       width: 100%;
-      height: 2px;
+      height: 3px;
       border-radius: 99px;
-      background: var(--border);
+      background: rgba(255, 255, 255, 0.06);
       margin-bottom: 26px;
       overflow: hidden;
       position: relative;
     }
 
+    [data-theme="light"] .skills-scan-bar { background: rgba(15, 23, 42, 0.08); }
+
     .skills-scan-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #f59e0b, #14b8a6);
+      background: linear-gradient(90deg, #f59e0b, #14b8a6, #fbbf24);
       transform-origin: left;
       transform: scaleX(0);
       transition: transform 0.12s linear;
     }
 
-    /* C. PROJECTS — Live Scroll-Driven Engineering Telemetry Rail */
+    @keyframes logoFloatPulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .skill-tile.wave-lit .skill-logo-box {
+      animation: logoFloatPulse 3.6s ease-in-out infinite;
+      animation-delay: calc(var(--sidx, 0) * 140ms);
+    }
+
     .projects-progress-rail {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 28px;
       padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-glass);
-      backdrop-filter: blur(12px) saturate(120%);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      border-radius: 14px;
+      background: var(--soft-surface);
+      box-shadow: var(--soft-shadow);
       position: relative;
       overflow: hidden;
     }
@@ -2631,7 +3009,7 @@
       right: 0;
       bottom: 0;
       height: 3px;
-      background: var(--border);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .projects-progress-fill {
@@ -2662,46 +3040,49 @@
       transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
     }
 
-    .proj-step-pill.active {
-      color: var(--text);
-    }
-
+    .proj-step-pill.active { color: var(--text); }
     .proj-step-pill.active i {
       background: var(--gold-bright);
-      box-shadow: 0 0 10px var(--gold);
-      transform: scale(1.2);
+      box-shadow: 0 0 12px var(--gold);
+      transform: scale(1.25);
     }
 
-    /* D. HONORS — Scroll-Drawn Ribbon Rail + Clean Fade Cascade */
-    .honors-ribbon-rail {
-      width: 100%;
-      height: 34px;
-      margin-bottom: 24px;
-      overflow: visible;
-    }
+    .honors-ribbon-rail { width: 100%; height: 34px; margin-bottom: 24px; overflow: visible; }
 
     .honors-grid .honor-card {
       opacity: 0;
-      transform: translateY(24px);
-      transition:
-        opacity 0.6s var(--ease-out),
-        transform 0.6s var(--ease-out),
-        border-color 0.25s ease;
+      transform: perspective(900px) translateY(34px) rotateX(9deg);
+      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out), background 0.28s ease;
     }
 
-    .honors-grid.in .honor-card {
-      opacity: 1;
-      transform: translateY(0);
+    .honors-grid.in .honor-card { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+    .honors-grid.in .honor-card:nth-child(1) { transition-delay: 0.05s; }
+    .honors-grid.in .honor-card:nth-child(2) { transition-delay: 0.14s; }
+    .honors-grid.in .honor-card:nth-child(3) { transition-delay: 0.23s; }
+    .honors-grid.in .honor-card:nth-child(4) { transition-delay: 0.32s; }
+    .honors-grid.in .honor-card:nth-child(5) { transition-delay: 0.41s; }
+    .honors-grid.in .honor-card:nth-child(6) { transition-delay: 0.50s; }
+
+    .contact-radar-svg {
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 380px;
+      height: 380px;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
     }
 
-    .honors-grid.in .honor-card:nth-child(1) { transition-delay: 0.04s; }
-    .honors-grid.in .honor-card:nth-child(2) { transition-delay: 0.10s; }
-    .honors-grid.in .honor-card:nth-child(3) { transition-delay: 0.16s; }
-    .honors-grid.in .honor-card:nth-child(4) { transition-delay: 0.22s; }
-    .honors-grid.in .honor-card:nth-child(5) { transition-delay: 0.28s; }
-    .honors-grid.in .honor-card:nth-child(6) { transition-delay: 0.34s; }
+    @keyframes radarExpand {
+      0% { transform: scale(0.35); opacity: 0.75; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
 
-    /* E. CONTACT — Clean Staggered Row Glide */
+    .radar-ring { transform-origin: center; animation: radarExpand 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .radar-ring.r2 { animation-delay: 1.4s; }
+    .radar-ring.r3 { animation-delay: 2.8s; }
+
     .contact-panel .meta-row {
       opacity: 0;
       transform: translateX(26px);
@@ -2758,39 +3139,62 @@
     }
 
     @media (max-width: 680px) {
-      .container { width: calc(100% - 24px); }
-      .site-header { top: 10px; }
-      .nav-shell { padding: 7px 10px 7px 14px; border-radius: 15px; gap: 6px; }
-      .brand-name { font-size: 0.9rem; }
+      .container { width: calc(100% - 20px); }
+      .site-header { top: 8px; }
+      .nav-shell { padding: 6px 8px 6px 11px; border-radius: 14px; gap: 4px; }
+      .brand-name { font-size: 0.82rem; letter-spacing: -0.03em; }
+      .nav-controls { gap: 4px; }
       #reopenBadgeBtn { display: none; }
-      .music-btn { height: 32px; padding: 0 9px; font-size: 0.65rem; }
-      .icon-btn, .burger-btn { width: 33px; height: 33px; }
-      .lang-btn { padding: 3px 6px; font-size: 0.66rem; }
+      .music-btn { height: 30px; padding: 0 7px; font-size: 0.62rem; gap: 4px; }
+      .icon-btn, .burger-btn { width: 30px; height: 30px; flex-shrink: 0; }
+      .lang-switch { padding: 2px; }
+      .lang-btn { padding: 3px 5px; font-size: 0.62rem; }
 
       .badge-gate { padding: 0 16px max(26px, env(safe-area-inset-bottom, 22px)); }
       .badge-gate-hint { font-size: 0.66rem; max-width: 310px; line-height: 1.45; }
       .badge-enter-btn { padding: 12px 22px; font-size: 0.86rem; width: min(280px, 86vw); justify-content: center; }
 
+      /* Desktop-Parity 4K Hero on Mobile: full clear 4K desk photo above + frosted card right below */
       .studio-hero {
-        min-height: 100svh;
-        align-items: flex-end;
-        padding: 124px 0 76px;
+        min-height: auto;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 58px 0 24px;
+      }
+      .studio-media-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        min-height: 230px;
+        flex-shrink: 0;
       }
       .studio-photo {
-        object-position: 62% 18%;
+        object-position: center 14%;
       }
       .studio-scrim {
         background:
-          linear-gradient(180deg, rgba(5, 8, 12, 0.52) 0%, rgba(5, 8, 12, 0.14) 28%, rgba(5, 8, 12, 0.82) 62%, var(--bg) 100%);
+          linear-gradient(180deg, rgba(8, 9, 12, 0.2) 0%, transparent 25%, transparent 72%, var(--bg) 100%);
       }
-      .studio-hero-inner { padding-left: 0; width: 100%; }
+      .studio-swap-pill {
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 11px;
+        font-size: 0.6rem;
+      }
+      .studio-hero-inner {
+        padding-left: 0;
+        width: calc(100% - 20px);
+        margin-inline: auto;
+        margin-top: -14px;
+      }
       .studio-copy {
         max-width: 100%;
-        padding: 20px 16px;
-        border-radius: 18px;
+        padding: 18px 15px;
+        border-radius: 16px;
       }
-      .studio-headline { font-size: clamp(1.85rem, 7.6vw, 2.35rem); }
-      .studio-bio { font-size: 0.89rem; margin-bottom: 16px; }
+      .studio-headline { font-size: clamp(1.75rem, 7.2vw, 2.25rem); }
+      .studio-bio { font-size: 0.88rem; margin-bottom: 14px; }
       .hero-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -2799,25 +3203,15 @@
       .hero-actions a, .hero-actions button {
         justify-content: center;
         text-align: center;
-        padding: 10px 10px;
+        padding: 9px 10px;
         font-size: 0.78rem;
       }
       .hero-meta-row { gap: 6px; }
-      .social-pill { height: 33px; padding: 0 10px; font-size: 0.72rem; flex: 1 1 auto; justify-content: center; }
+      .social-pill { height: 32px; padding: 0 9px; font-size: 0.71rem; flex: 1 1 auto; justify-content: center; }
 
-      /* Dock Studio Intro HUD cleanly below navbar on mobile so it never covers hero card or bottom music pill */
-      .studio-intro-hud {
-        top: 66px;
-        bottom: auto;
-        right: 12px;
-        width: 168px;
-        padding: 8px 11px;
-        border-radius: 13px;
-      }
-
-      .section-block { padding: 68px 0; }
-      .sec-head { margin-bottom: 28px; gap: 14px; }
-      .sec-title { font-size: clamp(1.62rem, 6.8vw, 2.15rem); }
+      .section-block { padding: 56px 0; }
+      .sec-head { margin-bottom: 24px; gap: 12px; }
+      .sec-title { font-size: clamp(1.58rem, 6.6vw, 2.1rem); }
       .skills-tabs {
         width: 100%;
         overflow-x: auto;
@@ -2828,12 +3222,12 @@
       .skill-tab { white-space: nowrap; flex-shrink: 0; padding: 7px 13px; font-size: 0.76rem; }
       .spotlight-skills-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .skill-tile { padding: 15px 14px; border-radius: 14px; }
-      .about-photo-wrap { max-width: 300px; }
+      .about-photo-wrap { max-width: 290px; }
       .about-floating-tag { right: 4px; bottom: -12px; padding: 9px 13px; }
       .about-highlights { grid-template-columns: 1fr; }
 
-      .cert-showcase-wrap { margin-top: 40px; padding: 18px 14px; border-radius: 18px; }
-      .stack-card { padding: 18px 15px; border-radius: 18px; }
+      .cert-showcase-wrap { margin-top: 36px; padding: 16px 13px; border-radius: 16px; }
+      .stack-card { padding: 16px 14px; border-radius: 16px; }
       .visual-thumbs { position: static; margin-top: 8px; justify-content: center; border-radius: 12px; }
       .stack-visual { aspect-ratio: auto; }
       .stack-visual img { aspect-ratio: 16 / 10; }
@@ -2841,19 +3235,29 @@
       .journey-svg-rail { left: 6px; width: 32px; }
       .journey-node { grid-template-columns: 34px 1fr; gap: 10px; }
       .journey-dot { width: 30px; height: 30px; font-size: 0.64rem; }
-      .journey-card { padding: 12px 13px 16px; border-radius: 17px; }
+      .journey-card { padding: 12px 13px 16px; border-radius: 16px; }
       .journey-media.dual-lmmf { grid-template-columns: 1.35fr 0.9fr; }
 
-      .contact-panel { padding: 22px 16px; border-radius: 20px; }
+      .contact-panel { padding: 20px 15px; border-radius: 18px; }
       .contact-panel .hero-actions { grid-template-columns: 1fr; }
       .meta-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 11px 13px; word-break: break-word; }
 
-      .floating-audio-dock { bottom: 14px; left: 12px; padding: 8px 12px; }
-      .floating-audio-dock .track-title { display: none; }
+      .floating-audio-dock { display: none !important; }
     }
   </style>
 </head>
 <body class="gate-open">
+
+  <!-- =====================================================
+       BESPOKE MODERN VECTOR CURSOR + MAGNETIC AURA
+       ===================================================== -->
+  <div class="custom-cursor-layer" aria-hidden="true">
+    <div class="cursor-aura" id="cursorAura"></div>
+    <svg class="cursor-arrow" id="cursorArrow" viewBox="0 0 24 24" fill="none">
+      <path d="M4.2 3.2L19.8 10.6C20.7 11 20.6 12.3 19.6 12.6L13.1 14.4L10.3 20.4C9.9 21.3 8.6 21.1 8.4 20.1L4.2 3.2Z" fill="#090d10" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="9.8" cy="10.4" r="1.5" fill="#34d399"/>
+    </svg>
+  </div>
 
   <!-- BACKGROUND AUDIO (Future Technology — Antracto) -->
   <audio id="bgAudio" loop preload="auto"></audio>
@@ -2900,10 +3304,15 @@
     </div>
   </div>
 
-  <!-- TOP LASER PROGRESS + CLEAN ARCHITECTURAL GRID -->
+  <!-- TOP LASER PROGRESS + KINETIC INTERACTIVE BACKGROUND LAYERS -->
   <div class="scroll-laser" id="scrollLaser"></div>
-  <canvas id="studioBgCanvas" aria-hidden="true"></canvas>
+  <canvas id="kineticBgCanvas" aria-hidden="true"></canvas>
   <div class="ambient-bg"></div>
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <!-- FLOATING NAVBAR -->
   <header class="site-header">
@@ -3080,6 +3489,24 @@
         <span><i class="live-status-dot"></i>TUNIS, TUNISIA · <strong id="tunisClock">--:--:-- CET</strong></span>
         <span data-i18n="status_building">CURRENTLY BUILDING: <strong>ERICC 2 ROS 2 DIGITAL TWIN</strong></span>
         <span data-i18n="status_avail">STATUS: <strong>OPEN TO R&amp;D &amp; ENGINEERING ROLES</strong></span>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         KINETIC ANIMATED OUTLINED DISPLAY STREAM + TECH RIBBON
+         ===================================================== -->
+    <div class="kinetic-stream-bar" id="kineticStreamBar" aria-hidden="true">
+      <div class="kinetic-stream-track" id="kineticStreamTrack">
+        <span class="kinetic-stream-item">Embedded AI <i>✦</i></span>
+        <span class="kinetic-stream-item">Computer Vision <i>✦</i></span>
+        <span class="kinetic-stream-item">ROS 2 Digital Twins <i>✦</i></span>
+        <span class="kinetic-stream-item">Industry 4.0 <i>✦</i></span>
+        <span class="kinetic-stream-item">Edge Hardware <i>✦</i></span>
+        <span class="kinetic-stream-item">Embedded AI <i>✦</i></span>
+        <span class="kinetic-stream-item">Computer Vision <i>✦</i></span>
+        <span class="kinetic-stream-item">ROS 2 Digital Twins <i>✦</i></span>
+        <span class="kinetic-stream-item">Industry 4.0 <i>✦</i></span>
+        <span class="kinetic-stream-item">Edge Hardware <i>✦</i></span>
       </div>
     </div>
 
@@ -3763,6 +4190,11 @@
 
       <div class="container">
         <div class="contact-panel reveal">
+          <svg class="contact-radar-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="radar-ring r1" cx="100" cy="100" r="78" fill="none" stroke="#f59e0b" stroke-width="1" />
+            <circle class="radar-ring r2" cx="100" cy="100" r="78" fill="none" stroke="#14b8a6" stroke-width="1" />
+            <circle class="radar-ring r3" cx="100" cy="100" r="78" fill="none" stroke="#fbbf24" stroke-width="0.8" />
+          </svg>
           <div style="position:relative; z-index:1;">
             <div class="sec-kicker" data-i18n="contact_kicker">Contact</div>
             <h2 class="contact-headline">
@@ -3859,6 +4291,49 @@
       let currentLang = 'en';
 
       /* =========================================================
+         0. BESPOKE MODERN VECTOR CURSOR + CONTEXT AURA
+         ========================================================= */
+      const cursorArrow = $('#cursorArrow');
+      const cursorAura = $('#cursorAura');
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mx = -100, my = -100, ax = -100, ay = -100;
+
+        window.addEventListener('pointermove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          cursorArrow.style.transform = `translate3d(${mx - 4}px, ${my - 3}px, 0)`;
+        }, { passive: true });
+
+        function loopCursor() {
+          ax += (mx - ax) * 0.19;
+          ay += (my - ay) * 0.19;
+          cursorAura.style.transform = `translate3d(${ax - cursorAura.offsetWidth / 2}px, ${ay - cursorAura.offsetHeight / 2}px, 0)`;
+          requestAnimationFrame(loopCursor);
+        }
+        requestAnimationFrame(loopCursor);
+
+        document.addEventListener('pointerover', (e) => {
+          const badgeEl = e.target.closest('[data-cursor-mode="badge"]');
+          const zoomEl = e.target.closest('[data-cursor-mode="zoom"], .cert-accordion-card');
+          const linkEl = e.target.closest('a, button');
+
+          cursorAura.classList.remove('is-link', 'is-badge', 'is-zoom');
+          cursorAura.textContent = '';
+
+          if (badgeEl) {
+            cursorAura.classList.add('is-badge');
+            cursorAura.textContent = 'DRAG 3D';
+          } else if (zoomEl) {
+            cursorAura.classList.add('is-zoom');
+            cursorAura.textContent = 'VIEW ↗';
+          } else if (linkEl) {
+            cursorAura.classList.add('is-link');
+          }
+        });
+      }
+
+      /* =========================================================
          1. EXEMPLE6 — INTERACTIVE 3D PHYSICS LANYARD HANGING BADGE
             Multi-node Verlet rope + printed lanyard strap + metal clip +
             3D rigid tilt + specular acrylic reflection + 360° flip!
@@ -3928,6 +4403,7 @@
         dragOffY = e.clientY - end.y;
         prevDragX = e.clientX;
         prevDragY = e.clientY;
+        if (cursorAura && cursorAura.classList.contains('is-badge')) cursorAura.textContent = 'PULL';
       });
 
       window.addEventListener('pointermove', (e) => {
@@ -4296,8 +4772,131 @@
       }
 
       /* =========================================================
-         2B. CLEAN HEADING WORD-SPLIT REVEAL
+         2B. LIVE INTERACTIVE KINETIC CANVAS BACKGROUND + CYBER TEXT FX
          ========================================================= */
+      const bgCanvas = $('#kineticBgCanvas');
+      const bctx = bgCanvas ? bgCanvas.getContext('2d') : null;
+      let bgW = window.innerWidth, bgH = window.innerHeight;
+      let bgParticles = [];
+      let ptrX = -999, ptrY = -999;
+      let scrollVel = 0, lastScrollY = window.scrollY;
+
+      function initKineticBg() {
+        if (!bgCanvas || !bctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        bgW = window.innerWidth;
+        bgH = window.innerHeight;
+        bgCanvas.width = Math.floor(bgW * dpr);
+        bgCanvas.height = Math.floor(bgH * dpr);
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = bgW < 680 ? 36 : 72;
+        bgParticles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * bgW,
+          y: Math.random() * bgH,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: (Math.random() - 0.5) * 0.65 - 0.15,
+          r: Math.random() * 1.9 + 0.9,
+          warm: i % 3 !== 0,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      if (bgCanvas && !reducedMotion) {
+        initKineticBg();
+        window.addEventListener('resize', initKineticBg);
+        window.addEventListener('pointermove', (e) => { ptrX = e.clientX; ptrY = e.clientY; }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) { ptrX = e.touches[0].clientX; ptrY = e.touches[0].clientY; }
+        }, { passive: true });
+
+        function drawKineticBg(now) {
+          if (!gateActive) {
+            bctx.clearRect(0, 0, bgW, bgH);
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            const warmRgb = isLight ? '180, 83, 9' : '251, 191, 36';
+            const coolRgb = isLight ? '15, 118, 110' : '52, 211, 153';
+            const linkDist = bgW < 680 ? 105 : 145;
+            scrollVel *= 0.9;
+
+            for (let i = 0; i < bgParticles.length; i++) {
+              const p = bgParticles[i];
+              p.x += p.vx + Math.sin(now * 0.001 + p.phase) * 0.18;
+              p.y += p.vy - scrollVel * 0.22;
+
+              const dxp = p.x - ptrX, dyp = p.y - ptrY;
+              const dp = Math.hypot(dxp, dyp);
+              if (dp < 150 && dp > 1) {
+                const force = (150 - dp) / 150;
+                p.x += (dxp / dp) * force * 1.4 - (dyp / dp) * force * 0.9;
+                p.y += (dyp / dp) * force * 1.4 + (dxp / dp) * force * 0.9;
+              }
+
+              if (p.x < -20) p.x = bgW + 20;
+              if (p.x > bgW + 20) p.x = -20;
+              if (p.y < -20) p.y = bgH + 20;
+              if (p.y > bgH + 20) p.y = -20;
+
+              const pulse = 0.55 + 0.45 * Math.sin(now * 0.0026 + p.phase);
+              bctx.beginPath();
+              if (Math.abs(scrollVel) > 1.8) {
+                bctx.strokeStyle = p.warm ? `rgba(${warmRgb}, ${0.42 * pulse})` : `rgba(${coolRgb}, ${0.42 * pulse})`;
+                bctx.lineWidth = p.r;
+                bctx.moveTo(p.x, p.y);
+                bctx.lineTo(p.x, p.y + scrollVel * 0.85);
+                bctx.stroke();
+              } else {
+                bctx.fillStyle = p.warm ? `rgba(${warmRgb}, ${(isLight ? 0.5 : 0.65) * pulse})` : `rgba(${coolRgb}, ${(isLight ? 0.48 : 0.62) * pulse})`;
+                bctx.arc(p.x, p.y, p.r * (0.85 + pulse * 0.35), 0, Math.PI * 2);
+                bctx.fill();
+              }
+
+              for (let j = i + 1; j < bgParticles.length; j++) {
+                const q = bgParticles[j];
+                const dx = p.x - q.x, dy = p.y - q.y;
+                const d = Math.hypot(dx, dy);
+                if (d < linkDist) {
+                  const alpha = (1 - d / linkDist) * (isLight ? 0.16 : 0.19);
+                  bctx.strokeStyle = p.warm ? `rgba(${warmRgb}, ${alpha})` : `rgba(${coolRgb}, ${alpha})`;
+                  bctx.lineWidth = 0.85;
+                  bctx.beginPath();
+                  bctx.moveTo(p.x, p.y);
+                  bctx.lineTo(q.x, q.y);
+                  bctx.stroke();
+                }
+              }
+            }
+          }
+          requestAnimationFrame(drawKineticBg);
+        }
+        requestAnimationFrame(drawKineticBg);
+      }
+
+      const SCRAMBLE_CHARS = '01⚡/#<>ΔΣ*+';
+      function scrambleText(el) {
+        if (reducedMotion || !el || el.dataset.scrambling === '1') return;
+        const target = el.textContent;
+        if (!target || target.length > 46) return;
+        el.dataset.scrambling = '1';
+        let frame = 0;
+        const total = 18;
+        const timer = setInterval(() => {
+          frame++;
+          const progress = frame / total;
+          const keep = Math.floor(target.length * progress);
+          let out = target.slice(0, keep);
+          for (let i = keep; i < target.length; i++) {
+            out += target[i] === ' ' ? ' ' : SCRAMBLE_CHARS[(frame + i * 3) % SCRAMBLE_CHARS.length];
+          }
+          el.textContent = out;
+          if (frame >= total) {
+            clearInterval(timer);
+            el.textContent = target;
+            el.dataset.scrambling = '0';
+          }
+        }, 28);
+      }
+
       function applyKineticWordSplit(root = document) {
         if (reducedMotion) return;
         $$('.about-heading, .sec-title', root).forEach(h => {
@@ -4310,121 +4909,6 @@
         });
       }
       applyKineticWordSplit();
-
-      /* =========================================================
-         2C. ANIMATED ARCHITECTURAL SIGNAL WAVES + GRID PULSES CANVAS
-         ========================================================= */
-      const bgCanvas = $('#studioBgCanvas');
-      const bctx = bgCanvas ? bgCanvas.getContext('2d') : null;
-
-      if (bgCanvas && bctx && !reducedMotion) {
-        let bw = window.innerWidth, bh = window.innerHeight;
-        let mouseNX = 0.5, mouseNY = 0.5;
-        let pulses = [];
-
-        function resizeBg() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-          bw = window.innerWidth;
-          bh = window.innerHeight;
-          bgCanvas.width = Math.floor(bw * dpr);
-          bgCanvas.height = Math.floor(bh * dpr);
-          bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          pulses = Array.from({ length: bw < 680 ? 5 : 10 }, (_, i) => ({
-            horiz: i % 2 === 0,
-            lane: Math.floor(Math.random() * 18) * 64,
-            pos: Math.random() * Math.max(bw, bh),
-            speed: (Math.random() * 0.9 + 0.55) * (Math.random() < 0.5 ? 1 : -1),
-            len: 70 + Math.random() * 90,
-            warm: i % 3 !== 0
-          }));
-        }
-
-        resizeBg();
-        window.addEventListener('resize', resizeBg);
-        window.addEventListener('pointermove', (e) => {
-          mouseNX = e.clientX / Math.max(1, bw);
-          mouseNY = e.clientY / Math.max(1, bh);
-        }, { passive: true });
-
-        function renderBg(now) {
-          if (!gateActive) {
-            const t = now * 0.00055;
-            const scrollOff = window.scrollY * 0.0018;
-            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-            bctx.clearRect(0, 0, bw, bh);
-
-            // 1. Soft slow-moving architectural glow following cursor
-            const gx = bw * (0.25 + mouseNX * 0.5);
-            const gy = bh * (0.25 + mouseNY * 0.5);
-            const rad = bctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(bw, bh) * 0.55);
-            rad.addColorStop(0, isLight ? 'rgba(194, 97, 12, 0.08)' : 'rgba(245, 158, 11, 0.09)');
-            rad.addColorStop(0.5, isLight ? 'rgba(15, 118, 110, 0.05)' : 'rgba(20, 184, 166, 0.05)');
-            rad.addColorStop(1, 'transparent');
-            bctx.fillStyle = rad;
-            bctx.fillRect(0, 0, bw, bh);
-
-            // 2. Smooth Flowing Oscilloscope / Topographic Contour Waves
-            const waveCount = bw < 680 ? 4 : 6;
-            for (let w = 0; w < waveCount; w++) {
-              bctx.beginPath();
-              const baseY = (bh / (waveCount + 1)) * (w + 1);
-              const amp = 24 + w * 7;
-              const freq = 0.0022 + w * 0.00045;
-              const phase = t * (1 + w * 0.14) + scrollOff * (w % 2 === 0 ? 1 : -1);
-
-              for (let x = 0; x <= bw; x += 18) {
-                const y = baseY
-                  + Math.sin(x * freq + phase) * amp
-                  + Math.cos(x * freq * 0.55 - phase * 0.7) * (amp * 0.45)
-                  + (mouseNY - 0.5) * 26;
-                if (x === 0) bctx.moveTo(x, y);
-                else bctx.lineTo(x, y);
-              }
-
-              const warm = w % 2 === 0;
-              bctx.strokeStyle = warm
-                ? (isLight ? 'rgba(180, 83, 9, 0.13)' : 'rgba(245, 158, 11, 0.14)')
-                : (isLight ? 'rgba(15, 118, 110, 0.12)' : 'rgba(20, 184, 166, 0.13)');
-              bctx.lineWidth = 1.25;
-              bctx.stroke();
-            }
-
-            // 3. Precision Data Pulses Gliding Along Grid Lines
-            for (const p of pulses) {
-              p.pos += p.speed;
-              const limit = p.horiz ? bw + p.len : bh + p.len;
-              if (p.pos > limit) p.pos = -p.len;
-              if (p.pos < -p.len) p.pos = limit;
-
-              const color = p.warm
-                ? (isLight ? '180, 83, 9' : '251, 191, 36')
-                : (isLight ? '15, 118, 110' : '45, 212, 191');
-
-              const grad = p.horiz
-                ? bctx.createLinearGradient(p.pos - p.len, p.lane, p.pos, p.lane)
-                : bctx.createLinearGradient(p.lane, p.pos - p.len, p.lane, p.pos);
-              grad.addColorStop(0, `rgba(${color}, 0)`);
-              grad.addColorStop(0.5, `rgba(${color}, ${isLight ? 0.24 : 0.34})`);
-              grad.addColorStop(1, `rgba(${color}, 0)`);
-
-              bctx.strokeStyle = grad;
-              bctx.lineWidth = 1.4;
-              bctx.beginPath();
-              if (p.horiz) {
-                bctx.moveTo(p.pos - p.len, p.lane);
-                bctx.lineTo(p.pos, p.lane);
-              } else {
-                bctx.moveTo(p.lane, p.pos - p.len);
-                bctx.lineTo(p.lane, p.pos);
-              }
-              bctx.stroke();
-            }
-          }
-          requestAnimationFrame(renderBg);
-        }
-        requestAnimationFrame(renderBg);
-      }
 
       /* =========================================================
          3. MUSIC ENGINE: "FUTURE TECHNOLOGY" BY ANTRACTO + MUTE
@@ -4832,6 +5316,7 @@
       const roadTraveler = $('#roadTraveler');
       const journeyWrap = $('#journeyWrap');
       const journeyNodes = $$('.journey-node');
+      const streamBar = $('#kineticStreamBar');
       let pathLen = 0;
       if (journeyPath) {
         pathLen = journeyPath.getTotalLength();
@@ -4846,8 +5331,16 @@
 
       function onScroll() {
         const y = window.scrollY;
+        scrollVel = Math.max(-28, Math.min(28, y - lastScrollY));
+        lastScrollY = y;
+
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         scrollLaser.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+
+        if (streamBar && !reducedMotion) {
+          const skew = Math.max(-7, Math.min(7, scrollVel * 0.24));
+          streamBar.style.transform = `skewX(${skew.toFixed(2)}deg)`;
+        }
 
         let currentId = 'home';
         sections.forEach(sec => {
@@ -4941,10 +5434,27 @@
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add('in');
+          $$('.sec-kicker, .hl-val', entry.target).forEach(el => scrambleText(el));
           io.unobserve(entry.target);
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.04 });
       $$('.reveal').forEach(el => io.observe(el));
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
+        $$('.tilt-card, .honor-card, .hl-card, .journey-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left, y = e.clientY - r.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const intensity = card.classList.contains('journey-card') ? 3.2 : 5;
+            const rx = ((y / r.height) - 0.5) * -intensity;
+            const ry = ((x / r.width) - 0.5) * intensity;
+            card.style.transform = `perspective(760px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
 
       $$('[data-gallery]').forEach(box => {
         const mainImg = $('img', box);
@@ -4975,6 +5485,7 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           lightbox.classList.remove('open');
+          if (mobileDrawer) mobileDrawer.classList.remove('open');
           if (gateActive) dismissGateAndEnter();
         }
       });
