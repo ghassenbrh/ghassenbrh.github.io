@@ -4960,6 +4960,7 @@
       function playHeroIntro(done) {
         if (heroIntroPlayed || reducedMotion) { done(); return; }
         heroIntroPlayed = true;
+        try { heroIntroVideo.pause(); heroIntroVideo.currentTime = 0; } catch (_) {}
         studioCopy.classList.remove('revealed');
         heroIntro.classList.remove('ending');
         heroIntro.classList.add('playing');
@@ -5008,8 +5009,11 @@
           const vw = window.innerWidth, vh = window.innerHeight;
           const ct = heroIntroVideo.currentTime;
           const dur = heroIntroVideo.duration;
-          // Smoothly transition right at the end so it never freezes on the final frame
-          if (dur && isFinite(dur) && ct >= dur - 0.14) {
+          // Smoothly transition right at the end once playback has actually progressed from 0
+          if (ct > 0.2 && dur && isFinite(dur) && ct < dur - 0.25) {
+            playbackStarted = true;
+          }
+          if (playbackStarted && dur && isFinite(dur) && ct >= dur - 0.14) {
             finish();
             return;
           }
