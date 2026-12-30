@@ -6,7 +6,7 @@
   <title>Ghassen Ben Rhouma — Embedded AI, Computer Vision &amp; Industry 4.0</title>
   <meta name="description" content="Ghassen Ben Rhouma — Embedded AI, Computer Vision, Robotics &amp; Industry 4.0 Engineer. Real-time vision systems, ROS 2 digital twins, and edge hardware." />
   <meta property="og:title" content="Ghassen Ben Rhouma — Embedded AI &amp; Industry 4.0" />
-  <meta property="og:description" content="Teaching machines to see, move, and decide on the edge. YOLOv11, ROS 2, SOLIDWORKS, Embedded C/Python." />
+  <meta property="og:description" content="Teaching machines to see, move, and decide on the edge. YOLOvx, ROS 2, SOLIDWORKS, Embedded C/Python." />
   <meta property="og:image" content="https://ghassenbrh.me/Ghassen.jpeg" />
   <meta name="theme-color" content="#050709" />
 
@@ -1586,35 +1586,34 @@
 
     .hl-num {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--gold-soft);
+      align-items: baseline;
+      background: transparent;
       color: var(--gold-bright);
       font-family: var(--font-display);
+      font-stretch: 112%;
       font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: -0.02em;
+      font-size: 1.55rem;
+      line-height: 1;
+      letter-spacing: -0.045em;
       flex-shrink: 0;
     }
 
     .hl-card:nth-child(even) .hl-num {
-      background: var(--accent-soft);
+      background: transparent;
       color: var(--accent-bright);
     }
 
-    .hl-tag { font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+    .hl-tag { display: none !important; }
     .hl-val { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.02em; color: var(--gold-bright); line-height: 1; white-space: nowrap; }
     .hl-card:nth-child(even) .hl-val { color: var(--accent-bright); }
 
     .hl-title {
       font-family: var(--font-display);
+      font-stretch: 110%;
       font-weight: 800;
-      font-size: 1.04rem;
-      letter-spacing: -0.015em;
-      text-transform: uppercase;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      text-transform: none;
       color: var(--text);
     }
 
@@ -3730,7 +3729,7 @@
             <div class="hl-card">
               <div class="hl-top"><span class="hl-tag-wrap"><span class="hl-num">01</span><span class="hl-tag" data-i18n="hl1_tag">EMBEDDED AI</span></span><span class="hl-val">~95% mAP</span></div>
               <div class="hl-title" data-i18n="hl1_title">Real-Time Edge Vision</div>
-              <div class="hl-sub" data-i18n="hl1_sub"><strong>YOLOv11 &amp; SAM 2.1</strong> inference running under <strong>50 ms</strong> on Raspberry Pi 4 &amp; edge GPUs.</div>
+              <div class="hl-sub" data-i18n="hl1_sub"><strong>YOLOvx &amp; SAM 2.1</strong> inference running under <strong>50 ms</strong> on <strong>NVIDIA Jetson</strong>, Raspberry Pi 4 &amp; edge GPUs.</div>
             </div>
 
             <div class="hl-card">
@@ -3839,8 +3838,8 @@
                   </div>
                   <h3 class="journey-role" data-i18n="j2_role">Embedded AI Engineer Intern (Capstone)</h3>
                   <div class="journey-org">AVOCarbon — SAME Tunisie · El Fahs</div>
-                  <p class="journey-summary" data-i18n="j2_desc">Architected &amp; deployed a real-time YOLOv11 inductor defect inspection station (~95% mAP, &lt;50 ms on Raspberry Pi 4) linked via UART/JSON to a 30 FPS ESP32-S3 LVGL HMI.</p>
-                  <div class="tech-tags"><span class="tech-tag">YOLOv11</span><span class="tech-tag">Raspberry Pi 4</span><span class="tech-tag">ESP32-S3</span><span class="tech-tag">LVGL</span></div>
+                  <p class="journey-summary" data-i18n="j2_desc">Architected &amp; deployed a real-time YOLOvx inductor defect inspection station (~95% mAP, &lt;50 ms on Raspberry Pi 4) linked via UART/JSON to a 30 FPS ESP32-S3 LVGL HMI.</p>
+                  <div class="tech-tags"><span class="tech-tag">YOLOvx</span><span class="tech-tag">Raspberry Pi 4</span><span class="tech-tag">ESP32-S3</span><span class="tech-tag">LVGL</span></div>
                 </div>
               </article>
             </div>
@@ -4010,7 +4009,7 @@
                 <div>
                   <h3 class="stack-title">ECOVision 4.0 — Coastal FoundationSeg</h3>
                   <p class="stack-desc" data-i18n="p1_desc">
-                    Distilled heavy vision foundation teachers (Meta SAM 2.1 + DINOv2 + YOLO11m-seg) into a 5.58 MB edge student for UAV marine-litter polygon segmentation, complete with a forensic MD5/dHash leakage audit, 16-GCP Mahdia drone simulator, and WebGPU PWA.
+                    Distilled heavy vision foundation teachers (Meta SAM 2.1 + DINOv2 + YOLOvx-seg) into a 5.58 MB edge student for UAV marine-litter polygon segmentation, complete with a forensic MD5/dHash leakage audit, 16-GCP Mahdia drone simulator, and WebGPU PWA.
                   </p>
                   <div class="kpi-pills">
                     <span class="kpi-badge">79.5% Mask mAP@50</span>
@@ -4020,7 +4019,7 @@
                   <div class="tech-tags">
                     <span class="tech-tag">SAM 2.1</span>
                     <span class="tech-tag">DINOv2</span>
-                    <span class="tech-tag">YOLOv11</span>
+                    <span class="tech-tag">YOLOvx</span>
                     <span class="tech-tag">NCNN C++</span>
                     <span class="tech-tag">ONNX WebGPU</span>
                     <span class="tech-tag">FastAPI</span>
@@ -4056,7 +4055,7 @@
                 <div>
                   <h3 class="stack-title">Smart Optical Quality-Control Station</h3>
                   <p class="stack-desc" data-i18n="p3_desc">
-                    Production-line optical inspection station built for AVOCarbon automotive inductors (glue, tinning, ferrite position, non-joint coil, conforming). Runs real-time YOLOv11 on Raspberry Pi 4 + 12.3 MP HQ Camera streamed via zero-error UART/JSON to a 30 FPS ESP32-S3 LVGL touchscreen.
+                    Production-line optical inspection station built for AVOCarbon automotive inductors (glue, tinning, ferrite position, non-joint coil, conforming). Runs real-time YOLOvx on Raspberry Pi 4 + 12.3 MP HQ Camera streamed via zero-error UART/JSON to a 30 FPS ESP32-S3 LVGL touchscreen.
                   </p>
                   <div class="kpi-pills">
                     <span class="kpi-badge">~95% mAP · AUC 1.0 (4/5)</span>
@@ -4064,7 +4063,7 @@
                     <span class="kpi-badge">30 FPS ESP32-S3 HMI</span>
                   </div>
                   <div class="tech-tags">
-                    <span class="tech-tag">YOLOv11</span>
+                    <span class="tech-tag">YOLOvx</span>
                     <span class="tech-tag">Raspberry Pi 4</span>
                     <span class="tech-tag">ESP32-S3</span>
                     <span class="tech-tag">LVGL</span>
@@ -4077,7 +4076,7 @@
                   <img src="./assets/smart-station-hardware.png" alt="Smart Control Station Hardware Setup" loading="lazy" data-lightbox data-cursor-mode="zoom" />
                   <div class="visual-thumbs">
                     <button type="button" class="thumb-dot active" data-src="./assets/smart-station-hardware.png">Hardware Rig</button>
-                    <button type="button" class="thumb-dot" data-src="./assets/smart-station-yolo.png">YOLOv11 Live</button>
+                    <button type="button" class="thumb-dot" data-src="./assets/smart-station-yolo.png">YOLOvx Live</button>
                     <button type="button" class="thumb-dot" data-fit="contain" data-src="./assets/smart-station-architecture.png">Flowchart</button>
                     <button type="button" class="thumb-dot" data-fit="contain" data-src="./assets/smart-station-metrics.png">Training</button>
                   </div>
@@ -4113,7 +4112,7 @@
               <h4 class="tilt-title">7-Class Factory PPE Vision</h4>
               <p class="tilt-desc" data-i18n="b2_desc">Real-time industrial safety compliance pipeline detecting helmets, masks, gloves, and high-visibility vests on factory floors.</p>
             </div>
-            <div class="tech-tags"><span class="tech-tag">YOLOv11</span><span class="tech-tag">PyTorch</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Python</span></div>
+            <div class="tech-tags"><span class="tech-tag">YOLOvx</span><span class="tech-tag">PyTorch</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Python</span></div>
           </article>
 
           <article class="tilt-card" data-cat="robotics">
@@ -4213,7 +4212,7 @@
               <div class="honor-meta">FEB–MAY 2026 · RÉF AG-2605002</div>
               <h3 class="honor-title" data-i18n="h5_title">Internship Certificate — Embedded AI PFE</h3>
               <div class="honor-org">AVOCarbon Group (S.A.M.E Tunisie · El Fahs)</div>
-              <p class="honor-desc" data-i18n="h5_desc">Signed attestation confirming 4-month capstone building the <strong>YOLOv11 &amp; ESP32-S3 optical quality-control station</strong>.</p>
+              <p class="honor-desc" data-i18n="h5_desc">Signed attestation confirming 4-month capstone building the <strong>YOLOvx &amp; ESP32-S3 optical quality-control station</strong>.</p>
             </div>
           </article>
 
@@ -5345,7 +5344,7 @@
         'CUDA': brandImg(`${SI}nvidia/76B900`, '', 'ti-svg'),
         'OPC-UA': brandImg(`${SI}eclipsemosquitto/38BDF8`, '', 'ti-svg'),
         'MQTT': brandImg(`${SI}eclipsemosquitto/38BDF8`, '', 'ti-svg'),
-        'YOLOv11': brandImg(`${SI}ultralytics/38BDF8`, '', 'ti-svg'),
+        'YOLO': brandImg(`${SI}ultralytics/38BDF8`, '', 'ti-svg'),
         'Roboflow': brandImg(`${SI}roboflow/A855F7`, '', 'ti-svg'),
         'SAM 2.1': brandImg(`${SI}meta/0081FB`, '', 'ti-svg'),
         'DINOv2': brandImg(`${SI}meta/0081FB`, '', 'ti-svg'),
@@ -5653,7 +5652,7 @@
           about_p1: 'My name is <strong>Ghassen Ben Rhouma</strong>, an Embedded AI, Computer Vision, and Industrial Automation graduate from <strong>ISSAT Mateur</strong> (University of Carthage), currently pursuing a Master’s degree in <strong>Industry 4.0 at ENSIT</strong>.',
           about_p2: 'I specialize in connecting deep learning models to physical hardware — from foundation-distilled UAV vision and real-time factory defect inspection on <strong>NVIDIA Jetson, Raspberry Pi 4 &amp; ESP32-S3</strong> to full 3D <strong>SOLIDWORKS &amp; ROS 2</strong> robotic digital twins.',
           about_cv_en: 'Download Resume (EN)', about_gh: 'Visit My GitHub Profile',
-          hl1_tag: 'EMBEDDED AI', hl1_title: 'Real-Time Edge Vision', hl1_sub: '<strong>YOLOv11 &amp; SAM 2.1</strong> inference running under <strong>50 ms</strong> on Raspberry Pi 4 &amp; edge GPUs.',
+          hl1_tag: 'EMBEDDED AI', hl1_title: 'Real-Time Edge Vision', hl1_sub: '<strong>YOLOvx &amp; SAM 2.1</strong> inference running under <strong>50 ms</strong> on <strong>NVIDIA Jetson</strong>, Raspberry Pi 4 &amp; edge GPUs.',
           hl2_tag: 'ROBOTICS', hl2_title: 'ROS 2 Digital Twins', hl2_sub: '<strong>SOLIDWORKS CSWA</strong> assemblies simulated in <strong>Gazebo Harmonic</strong> with hand-gesture teleop.',
           hl3_tag: 'AUTOMATION', hl3_title: 'Factory PLC & HMI', hl3_sub: 'Production-line <strong>Unitronics PLC</strong>, <strong>ESP32-S3 LVGL</strong> touchscreens &amp; UART/JSON telemetry.',
           hl4_tag: 'DISTINCTION', hl4_title: 'Honors & Licenses', hl4_sub: '<strong>2× Excellence Awards</strong> (ISSAT Mateur), <strong>B.Sc. EEA</strong> &amp; <strong>M.Sc. Industry 4.0</strong>.',
@@ -5662,9 +5661,9 @@
           st_all: 'All', st_ai: 'AI & Vision', st_rob: 'Robotics & CAD', st_emb: 'Embedded & PLC', st_code: 'Code & DevOps',
           cert_kicker: 'Official Certificates Archive', cert_title: 'Verified Licenses & Diplomas', cert_zoom: 'Inspect Full Certificate',
           work_kicker: 'Selected Work', work_heading: 'Projects I’m proud of', work_all_gh: 'All GitHub Repos',
-          p1_desc: 'Distilled heavy vision foundation teachers (Meta SAM 2.1 + DINOv2 + YOLO11m-seg) into a 5.58 MB edge student for UAV marine-litter polygon segmentation, complete with a forensic MD5/dHash leakage audit, 16-GCP Mahdia drone simulator, and WebGPU PWA.',
+          p1_desc: 'Distilled heavy vision foundation teachers (Meta SAM 2.1 + DINOv2 + YOLOvx-seg) into a 5.58 MB edge student for UAV marine-litter polygon segmentation, complete with a forensic MD5/dHash leakage audit, 16-GCP Mahdia drone simulator, and WebGPU PWA.',
           p2_desc: 'Full CAD-to-physics digital twin of the 5-DOF ERICC 2 robotic arm at ENSIT, retrofitted with a custom 2-axis RGB camera wrist, ISO A3 engineering plans, exact SI inertia tensors in Gazebo Harmonic PBR, and touchless MediaPipe hand-gesture teleoperation.',
-          p3_desc: 'Production-line optical inspection station built for AVOCarbon automotive inductors (glue, tinning, ferrite position, non-joint coil, conforming). Runs real-time YOLOv11 on Raspberry Pi 4 + 12.3 MP HQ Camera streamed via zero-error UART/JSON to a 30 FPS ESP32-S3 LVGL touchscreen.',
+          p3_desc: 'Production-line optical inspection station built for AVOCarbon automotive inductors (glue, tinning, ferrite position, non-joint coil, conforming). Runs real-time YOLOvx on Raspberry Pi 4 + 12.3 MP HQ Camera streamed via zero-error UART/JSON to a 30 FPS ESP32-S3 LVGL touchscreen.',
           more_systems: 'More Engineering Systems', f_all: 'All', f_ai: 'AI & Vision', f_rob: 'Robotics & CAD', f_iot: 'Embedded & IoT',
           b1_desc: 'Complete ROS 2 simulation, Xacro/DAE 3D modeling, RViz motion planning, and Gazebo workspace for the 6-DOF myCobot 280.',
           b2_desc: 'Real-time industrial safety compliance pipeline detecting helmets, masks, gloves, and high-visibility vests on factory floors.',
@@ -5675,7 +5674,7 @@
           j1_date: 'Sep 2026 – Present', j1_type: 'Master’s Degree', j1_role: 'M.Sc. in Industry 4.0',
           j1_desc: 'Cyber-physical systems, robotic digital twins, industrial IoT, cobotics, and applied deep learning for smart manufacturing.',
           j2_date: 'Feb 2026 – Jun 2026', j2_type: 'Engineering Capstone', j2_role: 'Embedded AI Engineer Intern (Capstone)',
-          j2_desc: 'Architected & deployed a real-time YOLOv11 inductor defect inspection station (~95% mAP, <50 ms on Raspberry Pi 4) linked via UART/JSON to a 30 FPS ESP32-S3 LVGL HMI.',
+          j2_desc: 'Architected & deployed a real-time YOLOvx inductor defect inspection station (~95% mAP, <50 ms on Raspberry Pi 4) linked via UART/JSON to a 30 FPS ESP32-S3 LVGL HMI.',
           j3_date: 'Jul 2025 – Aug 2025', j3_type: 'Industrial Internship', j3_role: 'Industrial Automation Intern',
           j3_desc: 'Programmed Unitronics PLC control logic (UniLogic, GRAFCET) & custom operator HMIs for a 4-station automated copper/ferrite coil bonding line.',
           j4_date: 'Sep 2023 – Jun 2026', j4_type: 'Bachelor’s Degree', j4_role: 'B.Sc. Electronics, Electrical & Automation',
@@ -5688,7 +5687,7 @@
           h2_title: 'Academic Excellence Trophy (15.92/20)', h2_desc: 'Awarded top academic distinction trophy for achieving a <strong>15.92/20 GPA</strong> in Automation &amp; Industrial Computing.',
           h3_title: 'Excellence Award Certificate (2025–2026)', h3_desc: 'Official recognition certificate for <strong>3rd-year academic excellence</strong> and capstone distinction.',
           h4_title: 'Excellence Award Certificate (15.26/20)', h4_desc: 'Second consecutive academic honor awarded for a <strong>15.26/20 GPA</strong> in Automation &amp; Industrial Computing.',
-          h5_title: 'Internship Certificate — Embedded AI PFE', h5_desc: 'Signed attestation confirming 4-month capstone building the <strong>YOLOv11 &amp; ESP32-S3 optical quality-control station</strong>.',
+          h5_title: 'Internship Certificate — Embedded AI PFE', h5_desc: 'Signed attestation confirming 4-month capstone building the <strong>YOLOvx &amp; ESP32-S3 optical quality-control station</strong>.',
           h6_title: 'Internship Certificate — Industrial Automation', h6_desc: 'Signed attestation for industrial automation engineering in the Methods department (<strong>Unitronics PLC &amp; GRAFCET</strong>).',
           contact_kicker: 'Contact', contact_h1: 'LET’S', contact_h2: 'WORK.',
           contact_sub: 'Open to research collaborations, internships, and engineering roles in Embedded AI, Computer Vision, Robotics, and Industry 4.0.',
@@ -5707,7 +5706,7 @@
           about_p1: 'Je m’appelle <strong>Ghassen Ben Rhouma</strong>, diplômé en IA Embarquée, Vision par Ordinateur et Automatisation Industrielle de l’<strong>ISSAT Mateur</strong> (Université de Carthage), actuellement en Master <strong>Industrie 4.0 à l’ENSIT</strong>.',
           about_p2: 'Je connecte les modèles de Deep Learning au matériel physique — de la vision par drone distillée et l’inspection industrielle temps réel sur <strong>NVIDIA Jetson, Raspberry Pi 4 &amp; ESP32-S3</strong> aux jumeaux numériques 3D sous <strong>SOLIDWORKS &amp; ROS 2</strong>.',
           about_cv_en: 'Télécharger mon CV (EN)', about_gh: 'Voir mon profil GitHub',
-          hl1_tag: 'IA EMBARQUÉE', hl1_title: 'Vision Temps Réel', hl1_sub: 'Inférence <strong>YOLOv11 &amp; SAM 2.1</strong> sous <strong>50 ms</strong> sur Raspberry Pi 4 et GPU embarqués.',
+          hl1_tag: 'IA EMBARQUÉE', hl1_title: 'Vision Temps Réel', hl1_sub: 'Inférence <strong>YOLOvx &amp; SAM 2.1</strong> sous <strong>50 ms</strong> sur <strong>NVIDIA Jetson</strong>, Raspberry Pi 4 et GPU embarqués.',
           hl2_tag: 'ROBOTIQUE', hl2_title: 'Jumeaux Numériques ROS 2', hl2_sub: 'Assemblages <strong>SOLIDWORKS CSWA</strong> simulés sous <strong>Gazebo Harmonic</strong> avec téléopération.',
           hl3_tag: 'AUTOMATISATION', hl3_title: 'Automates PLC & IHM', hl3_sub: 'Lignes <strong>Unitronics PLC</strong>, écrans <strong>ESP32-S3 LVGL</strong> et télémétrie UART/JSON.',
           hl4_tag: 'DISTINCTIONS', hl4_title: 'Prix & Licences', hl4_sub: '<strong>2× Prix d’Excellence</strong> (ISSAT Mateur), <strong>Licence EEA</strong> &amp; <strong>Master Industrie 4.0</strong>.',
@@ -5716,9 +5715,9 @@
           st_all: 'Tous', st_ai: 'IA & Vision', st_rob: 'Robotique & CAO', st_emb: 'Embarqué & PLC', st_code: 'Code & DevOps',
           cert_kicker: 'Archive des Certificats Officiels', cert_title: 'Licences & Diplômes Vérifiés', cert_zoom: 'Voir le Certificat',
           work_kicker: 'Travaux Sélectionnés', work_heading: 'Projets dont je suis fier', work_all_gh: 'Tous les Repos GitHub',
-          p1_desc: 'Distillation de modèles fondation (Meta SAM 2.1 + DINOv2 + YOLO11m-seg) vers un modèle embarqué de 5,58 Mo pour la segmentation par drone de déchets marins, avec audit anti-fuite MD5/dHash, simulateur drone Mahdia et PWA WebGPU.',
+          p1_desc: 'Distillation de modèles fondation (Meta SAM 2.1 + DINOv2 + YOLOvx-seg) vers un modèle embarqué de 5,58 Mo pour la segmentation par drone de déchets marins, avec audit anti-fuite MD5/dHash, simulateur drone Mahdia et PWA WebGPU.',
           p2_desc: 'Jumeau numérique complet CAO-vers-Simulation du bras 5 axes ERICC 2 à l’ENSIT, équipé d’un poignet caméra RGB 2 axes, plans ISO A3, tenseurs d’inertie SI sous Gazebo Harmonic PBR et téléopération sans contact MediaPipe.',
-          p3_desc: 'Station industrielle de contrôle qualité optique chez AVOCarbon (colle, étamage, position ferrite, spires non jointes, conforme). YOLOv11 temps réel sur Raspberry Pi 4 + Caméra HQ 12,3 MP relié en UART/JSON à une IHM tactile LVGL 30 FPS sur ESP32-S3.',
+          p3_desc: 'Station industrielle de contrôle qualité optique chez AVOCarbon (colle, étamage, position ferrite, spires non jointes, conforme). YOLOvx temps réel sur Raspberry Pi 4 + Caméra HQ 12,3 MP relié en UART/JSON à une IHM tactile LVGL 30 FPS sur ESP32-S3.',
           more_systems: 'Autres Projets d’Ingénierie', f_all: 'Tous', f_ai: 'IA & Vision', f_rob: 'Robotique & CAO', f_iot: 'Embarqué & IoT',
           b1_desc: 'Simulation ROS 2 complète, modélisation Xacro/DAE, planification RViz et environnement Gazebo pour le bras 6 axes myCobot 280.',
           b2_desc: 'Détection temps réel de 7 classes d’équipements de protection individuelle (casques, gants, gilets, masques) en usine.',
@@ -5729,7 +5728,7 @@
           j1_date: 'Sep 2026 – En cours', j1_type: 'Master Recherche & Ingénierie', j1_role: 'Master (M.Sc.) Industrie 4.0',
           j1_desc: 'Systèmes cyber-physiques, jumeaux numériques robotiques, IoT industriel, cobotique et Deep Learning appliqué à l’usine intelligente.',
           j2_date: 'Fév 2026 – Juin 2026', j2_type: 'Projet de Fin d’Études', j2_role: 'Stagiaire Ingénieur IA Embarquée (PFE)',
-          j2_desc: 'Conception d’une station de contrôle qualité YOLOv11 (~95 % mAP, <50 ms sur Raspberry Pi 4) connectée en UART/JSON à une IHM ESP32-S3 LVGL 30 FPS.',
+          j2_desc: 'Conception d’une station de contrôle qualité YOLOvx (~95 % mAP, <50 ms sur Raspberry Pi 4) connectée en UART/JSON à une IHM ESP32-S3 LVGL 30 FPS.',
           j3_date: 'Juil 2025 – Août 2025', j3_type: 'Stage Industriel', j3_role: 'Stagiaire Automatisation Industrielle',
           j3_desc: 'Programmation automate Unitronics (UniLogic, GRAFCET) et écrans IHM pour une ligne automatisée de collage/assemblage 4 postes.',
           j4_date: 'Sep 2023 – Juin 2026', j4_type: 'Licence Nationale', j4_role: 'Licence Électronique, Électrotechnique & Automatique',
@@ -5742,7 +5741,7 @@
           h2_title: 'Trophée d’Excellence Académique (15,92/20)', h2_desc: 'Trophée de distinction décerné pour une moyenne de <strong>15,92/20</strong> en Automatique et Informatique Industrielle.',
           h3_title: 'Certificat d’Excellence (2025–2026)', h3_desc: 'Attestation officielle de mérite pour l’<strong>excellence en 3ème année</strong> et la distinction au PFE.',
           h4_title: 'Certificat d’Excellence (15,26/20)', h4_desc: 'Deuxième prix d’excellence consécutif obtenu avec une moyenne de <strong>15,26/20</strong> en 2ème année.',
-          h5_title: 'Attestation de Stage — PFE IA Embarquée', h5_desc: 'Attestation officielle confirmant le PFE de 4 mois sur la <strong>station de contrôle optique YOLOv11 &amp; ESP32-S3</strong>.',
+          h5_title: 'Attestation de Stage — PFE IA Embarquée', h5_desc: 'Attestation officielle confirmant le PFE de 4 mois sur la <strong>station de contrôle optique YOLOvx &amp; ESP32-S3</strong>.',
           h6_title: 'Attestation de Stage — Automatisation Industrielle', h6_desc: 'Attestation officielle au service Méthodes pour la programmation <strong>Automate Unitronics &amp; GRAFCET</strong>.',
           contact_kicker: 'Contact', contact_h1: 'TRAVAILLONS', contact_h2: 'ENSEMBLE.',
           contact_sub: 'Disponible pour collaborations recherche, stages et postes d’ingénieur en IA Embarquée, Vision par Ordinateur, Robotique et Industrie 4.0.',
