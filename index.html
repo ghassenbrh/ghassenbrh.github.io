@@ -1515,10 +1515,11 @@
     .about-heading {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-      letter-spacing: -0.028em;
+      font-stretch: 112%;
+      font-size: clamp(2.65rem, 5.0vw, 4.2rem);
+      letter-spacing: -0.045em;
       line-height: 0.98;
-      text-transform: uppercase;
+      text-transform: none;
       margin-bottom: 18px;
       color: var(--text);
     }
@@ -1604,8 +1605,8 @@
       color: var(--accent-bright);
     }
 
-    .hl-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-    .hl-val { font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em; color: var(--gold-bright); line-height: 1; white-space: nowrap; }
+    .hl-tag { font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600; letter-spacing: -0.01em; color: var(--dim); }
+    .hl-val { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.02em; color: var(--gold-bright); line-height: 1; white-space: nowrap; }
     .hl-card:nth-child(even) .hl-val { color: var(--accent-bright); }
 
     .hl-title {
@@ -1638,34 +1639,31 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
-      border-radius: 2px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-stretch: 108%;
+      font-size: 0.86rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      text-transform: none;
       color: var(--gold-bright);
       margin-bottom: 14px;
     }
 
     .sec-kicker::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 0;
-      background: var(--gold);
+      display: none !important;
+      content: none !important;
     }
 
     .sec-title {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(2.35rem, 4.5vw, 3.7rem);
+      font-stretch: 112%;
+      font-size: clamp(2.65rem, 5.2vw, 4.35rem);
       line-height: 0.98;
-      letter-spacing: -0.028em;
-      text-transform: uppercase;
+      letter-spacing: -0.045em;
+      text-transform: none;
       color: var(--text);
     }
 
@@ -2125,10 +2123,12 @@
 
     .stack-index-wrap { display: flex; align-items: center; gap: 12px; }
     .stack-num {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-family: var(--font-display);
+      font-stretch: 108%;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: -0.02em;
+      padding: 4px 11px;
       border-radius: 8px;
       background: var(--gold-soft);
       border: 1px solid rgba(245, 158, 11, 0.28);
@@ -2341,9 +2341,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-family: var(--font-display);
+      font-stretch: 108%;
+      font-size: 0.8rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--muted);
       transition: all 0.38s var(--ease-out);
     }
@@ -3025,26 +3027,66 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-family: var(--font-display);
+      font-stretch: 106%;
+      font-size: 0.82rem;
       font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--dim);
       transition: color 0.3s ease;
     }
 
-    .proj-step-pill i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    .proj-step-pill i { display: none !important; }
+    .proj-step-pill.active { color: var(--text); }
+
+    /* Global cleanup: remove decorative status dots + unify all numbers to Mona Sans / Geist */
+    .studio-swap-dot,
+    .studio-kicker::before,
+    .live-status-dot,
+    .journey-route-hud .route-pulse,
+    .extra-cred-pills .tech-tag .ti-svg {
+      display: none !important;
+      content: none !important;
     }
 
-    .proj-step-pill.active { color: var(--text); }
-    .proj-step-pill.active i {
-      background: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold);
-      transform: scale(1.25);
+    .live-status-strip,
+    .studio-kicker,
+    .studio-swap-pill,
+    .journey-route-hud,
+    .journey-date,
+    .kpi-badge,
+    #certCounter,
+    .deck-nav-btn,
+    .typewriter-row {
+      font-family: var(--font-sans) !important;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .cert-showcase-title,
+    .bento-title {
+      font-family: var(--font-display);
+      font-stretch: 110%;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      text-transform: none !important;
+    }
+
+    .cert-accordion {
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+      padding-bottom: 6px;
+    }
+
+    .cert-accordion-card {
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+
+    .cert-accordion-card.active {
+      min-width: min(460px, 78vw);
     }
 
     .honors-ribbon-rail { width: 100%; height: 34px; margin-bottom: 24px; overflow: visible; }
@@ -3211,7 +3253,7 @@
 
       .section-block { padding: 56px 0; }
       .sec-head { margin-bottom: 24px; gap: 12px; }
-      .sec-title { font-size: clamp(1.58rem, 6.6vw, 2.1rem); }
+      .sec-title { font-size: clamp(2.05rem, 8.2vw, 2.65rem); }
       .skills-tabs {
         width: 100%;
         overflow-x: auto;
@@ -4116,10 +4158,10 @@
           <div class="cert-deck-head">
             <div>
               <div class="sec-kicker" style="margin-bottom:6px;" data-i18n="cert_kicker">Official Certificates Archive</div>
-              <h3 style="font-family:var(--font-display); font-size:clamp(1.55rem, 2.8vw, 2.15rem); font-weight:800; text-transform:uppercase; letter-spacing:-0.025em;" data-i18n="cert_title">Verified Licenses &amp; Diplomas</h3>
+              <h3 class="cert-showcase-title" data-i18n="cert_title">Verified Licenses &amp; Diplomas</h3>
             </div>
             <div class="cert-deck-nav">
-              <span id="certCounter" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--muted); margin-right:6px;">01 / 11</span>
+              <span id="certCounter" style="font-size:0.82rem; font-weight:600; color:var(--muted); margin-right:6px;">01 / 20</span>
               <button type="button" class="deck-nav-btn" id="certPrevBtn" aria-label="Previous certificate">←</button>
               <button type="button" class="deck-nav-btn" id="certNextBtn" aria-label="Next certificate">→</button>
             </div>
@@ -4139,7 +4181,6 @@
 
           <div class="extra-cred-pills">
             <span class="tech-tag">DGAC / EASA Drone Pilot UAS A1/A3 (FRA-RP-000000175094)</span>
-            <span class="tech-tag">Microsoft Certified: Azure AI Apps &amp; Agents Associate</span>
             <span class="tech-tag">DataCamp: AI Engineer for Data Scientists Associate</span>
             <span class="tech-tag">DataCamp: Python Data Associate</span>
             <span class="tech-tag">Anthropic: Claude API &amp; AI Fluency</span>
@@ -5149,19 +5190,28 @@
         });
       });
 
-      // EXEMPLE5 Expanding Accordion of Real Certificate Photos from certif/ (including EASA A1/A3!)
+      // All Verified Certificates from certif/ (Coursera Specializations Only + All Other Official Certs)
       const CERT_PHOTOS = [
         { short: 'CSWA SOLIDWORKS', title: 'Certified SOLIDWORKS Associate (CSWA)', org: 'Dassault Systèmes · ID: C-DXN6AKH72Y', src: './assets/certs/cswa-solidworks.png' },
+        { short: 'CSWA Exam Results', title: 'SOLIDWORKS CSWA Official Exam Results', org: 'Dassault Systèmes · Official Certification Score', src: './assets/certs/cswa-exam-results.jpg' },
         { short: 'EASA Drone A1/A3', title: 'EASA / DGAC Remote Pilot License (UAS A1/A3)', org: 'European Union Aviation Safety Agency · FRA-RP-000000175094', src: './assets/certs/easa-a1a3.png' },
         { short: 'Deep Learning', title: 'Deep Learning Specialization (5 Courses)', org: 'DeepLearning.AI · Stanford (4JIOKHNAK74A)', src: './assets/certs/deep-learning.png' },
         { short: 'Machine Learning', title: 'Machine Learning Specialization', org: 'Stanford Online · DeepLearning.AI (97NL8OU9VN77)', src: './assets/certs/machine-learning.jpg' },
         { short: 'SOLIDWORKS CAD', title: 'SOLIDWORKS 3D CAD for Education Specialization', org: 'Dassault Systèmes · Coursera (478JXE4Y0F7U)', src: './assets/certs/solidworks-education.png' },
-        { short: 'MathWorks Vision', title: 'Automating Image Processing & Computer Vision', org: 'MathWorks · MATLAB & Simulink', src: './assets/certs/mathworks-vision.png' },
+        { short: 'MathWorks Spec.', title: 'Image Processing for Engineering and Science Specialization', org: 'MathWorks · MATLAB & Simulink (Coursera Specialization)', src: './assets/certs/mathworks-image-processing.png' },
+        { short: 'Google AI Spec.', title: 'Google AI Essentials Specialization', org: 'Google · Coursera (E8Q0LV60VUJV)', src: './assets/certs/google-ai.png' },
         { short: 'UNIDO Industry 4.0', title: 'Industry 4.0 Smart Manufacturing', org: 'United Nations Industrial Development Organization (UNIDO)', src: './assets/certs/unido-industry40.png' },
         { short: 'ISO 9001 & TQM', title: 'Quality Management (ISO 9001:2015 & TQM)', org: 'UNIDO · ID: nHx6XoCst5', src: './assets/certs/unido-quality.png' },
-        { short: 'Google AI', title: 'Google AI Essentials Specialization', org: 'Google · Coursera (E8Q0LV60VUJV)', src: './assets/certs/google-ai.png' },
         { short: 'ENSIT CyberForge', title: 'CyberForge Cybersecurity Training & CTF', org: 'ENSIT · U.S. Embassy in Tunisia', src: './assets/certs/ensit-cyberforge.png' },
-        { short: 'Odoo ERP / MES', title: 'Odoo Integrated Production Systems (ERP / MES)', org: 'ENSIT · Smart Manufacturing', src: './assets/certs/ensit-odoo-mes.jpg' }
+        { short: 'Odoo ERP / MES', title: 'Odoo Integrated Production Systems (ERP / MES)', org: 'ENSIT · Smart Manufacturing', src: './assets/certs/ensit-odoo-mes.jpg' },
+        { short: 'AI Engineer Assoc.', title: 'AI Engineer for Data Scientists Associate', org: 'DataCamp · Official Associate Certification', src: './assets/certs/datacamp-ai-engineer.png' },
+        { short: 'Python Data Assoc.', title: 'Python Data Associate', org: 'DataCamp · Official Associate Certification', src: './assets/certs/datacamp-python-associate.png' },
+        { short: 'DataCamp ML', title: 'Machine Learning Fundamentals', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-ml.png' },
+        { short: 'Data Manipulation', title: 'Data Manipulation with pandas', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-pandas-manip.png' },
+        { short: 'Joining Data', title: 'Joining Data with pandas', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-pandas-join.png' },
+        { short: 'Data Visualization', title: 'Introduction to Data Visualization', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-dataviz.png' },
+        { short: 'Intermediate Python', title: 'Intermediate Python', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-intermediate-python.png' },
+        { short: 'Intro to Python', title: 'Introduction to Python', org: 'DataCamp · Statement of Accomplishment', src: './assets/certs/datacamp-intro-python.png' }
       ];
 
       const certAccordion = $('#certAccordion');
@@ -5176,7 +5226,11 @@
       function setActiveCert(idx) {
         activeCertIdx = (idx + CERT_PHOTOS.length) % CERT_PHOTOS.length;
         const c = CERT_PHOTOS[activeCertIdx];
-        $$('.cert-accordion-card', certAccordion).forEach((el, i) => el.classList.toggle('active', i === activeCertIdx));
+        const cards = $$('.cert-accordion-card', certAccordion);
+        cards.forEach((el, i) => el.classList.toggle('active', i === activeCertIdx));
+        if (cards[activeCertIdx]) {
+          cards[activeCertIdx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
         certActiveTitle.textContent = c.title;
         certActiveOrg.textContent = c.org;
         certCounter.textContent = `${String(activeCertIdx + 1).padStart(2, '0')} / ${CERT_PHOTOS.length}`;
