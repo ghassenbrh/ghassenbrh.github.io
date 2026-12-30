@@ -458,6 +458,59 @@
     }
 
     /* =========================================================
+       HERO INTRO VIDEO — plays between the 3D badge and the studio entry
+       ========================================================= */
+    .hero-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9980; /* just under the badge gate, which fades out over it */
+      background: #050709;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out), visibility 0s linear 0.7s;
+    }
+
+    .hero-intro.playing {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .hero-intro video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 20%;
+      transition: opacity 0.45s ease;
+    }
+
+    .hero-intro.ending video { opacity: 0; }
+
+    .hero-intro-skip {
+      position: absolute;
+      right: max(26px, env(safe-area-inset-right));
+      bottom: max(26px, env(safe-area-inset-bottom));
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 12, 16, 0.78);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .hero-intro-skip:hover,
+    .hero-intro-skip:focus-visible {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* =========================================================
        KINETIC INTERACTIVE CANVAS BACKGROUND, MOVING GRID & ORBS
        ========================================================= */
     #kineticBgCanvas {
@@ -3422,6 +3475,12 @@
     </div>
   </div>
 
+  <!-- HERO INTRO VIDEO: badge -> this video -> studio entry -->
+  <div class="hero-intro" id="heroIntro" aria-hidden="true">
+    <video id="heroIntroVideo" src="./assets/hero.mp4" poster="./assets/hero-poster.jpg" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+    <button type="button" class="hero-intro-skip" id="heroIntroSkip" data-i18n="intro_skip">Skip intro</button>
+  </div>
+
   <!-- TOP LASER PROGRESS + KINETIC INTERACTIVE BACKGROUND LAYERS -->
   <div class="scroll-laser" id="scrollLaser"></div>
   <canvas id="kineticBgCanvas" aria-hidden="true"></canvas>
@@ -4860,10 +4919,79 @@
         if (withFullscreen) enterFullscreenSafely();
         gateActive = false;
         badgeGate.classList.add('dismissed');
-        document.body.classList.remove('gate-open');
         attemptPlayMusic();
-        playStudioIntro();
+        playHeroIntro(() => {
+          document.body.classList.remove('gate-open');
+          playStudioIntro();
+        });
       }
+
+      /* Hero intro video. Runs once per page load. If the file is missing, slow
+         or blocked, the visitor goes straight to the studio entry. */
+      const heroIntro = $('#heroIntro');
+      const heroIntroVideo = $('#heroIntroVideo');
+      const heroIntroSkip = $('#heroIntroSkip');
+      let heroIntroPlayed = false;
+      let finishHeroIntro = null;
+
+      function playHeroIntro(done) {
+        if (heroIntroPlayed || reducedMotion || heroIntroVideo.error) { done(); return; }
+        heroIntroPlayed = true;
+        studioCopy.classList.remove('revealed');
+        heroIntro.classList.add('playing');
+        heroIntro.setAttribute('aria-hidden', 'false');
+        heroIntroSkip.focus({ preventScroll: true });
+
+        let raf = 0, lastTime = -1, lastMove = performance.now();
+
+        finishHeroIntro = () => {
+          finishHeroIntro = null;
+          cancelAnimationFrame(raf);
+          clearInterval(watchdog);
+          heroIntro.classList.add('ending');            // video dips to dark...
+          setTimeout(() => {
+            heroIntro.classList.remove('playing');      // ...then the studio fades in
+            heroIntro.setAttribute('aria-hidden', 'true');
+            heroIntroSkip.blur();
+            heroIntroVideo.pause();
+            done();
+          }, 450);
+        };
+        const finish = () => { if (finishHeroIntro) finishHeroIntro(); };
+
+        // Skip ahead if playback has not moved for 4 seconds
+        const watchdog = setInterval(() => {
+          const t = heroIntroVideo.currentTime;
+          if (t !== lastTime) { lastTime = t; lastMove = performance.now(); }
+          else if (!document.hidden && performance.now() - lastMove > 4000) finish();
+          else if (document.hidden) lastMove = performance.now();
+        }, 500);
+
+        // On tall screens the 16:9 frame is cropped, so follow him from the desk to centre
+        const follow = () => {
+          const vw = window.innerWidth, vh = window.innerHeight;
+          if (vw / vh < 1.2) {
+            const k = Math.min(1, Math.max(0, (heroIntroVideo.currentTime - 1.4) / 2.4));
+            const ease = k * k * (3 - 2 * k);
+            const subject = 0.675 + (0.485 - 0.675) * ease;   // his centre, as a share of the frame
+            const frameW = vh * 16 / 9;
+            const pos = (subject * frameW - vw / 2) / (frameW - vw);
+            heroIntroVideo.style.objectPosition = `${(Math.min(1, Math.max(0, pos)) * 100).toFixed(2)}% 50%`;
+          } else {
+            heroIntroVideo.style.objectPosition = '';
+          }
+          raf = requestAnimationFrame(follow);
+        };
+        follow();
+
+        heroIntroVideo.addEventListener('ended', finish, { once: true });
+        heroIntroVideo.addEventListener('error', finish, { once: true });
+        heroIntroVideo.muted = true;
+        const p = heroIntroVideo.play();
+        if (p) p.catch(finish);
+      }
+
+      heroIntroSkip.addEventListener('click', () => { if (finishHeroIntro) finishHeroIntro(); });
 
       enterStudioBtn.addEventListener('click', () => dismissGateAndEnter(true));
 
@@ -5610,6 +5738,7 @@
           lightbox.classList.remove('open');
           if (mobileDrawer) mobileDrawer.classList.remove('open');
           if (gateActive) dismissGateAndEnter();
+          else if (finishHeroIntro) finishHeroIntro();
         }
       });
 
@@ -5645,7 +5774,7 @@
       const I18N = {
         en: {
           gate_hint: 'Grab, drag & flick the 3D badge (double-click to flip) · Pull down or click below to enter',
-          gate_enter: 'Enter Studio Portfolio',
+          gate_enter: 'Enter Studio Portfolio', intro_skip: 'Skip intro',
           nav_home: 'Home', nav_about: 'About', nav_stack: 'Skills', nav_work: 'Projects', nav_journey: 'Journey', nav_honors: 'Honors', nav_contact: 'Contact', nav_hire: "Let's Talk",
           hero_hello: 'Ghassen Ben Rhouma · Tunis, Tunisia', hero_h1: 'Embedded AI,', hero_h2: 'Vision &', hero_h3: 'Robotics.',
           hero_bio: 'I build <strong>embedded vision systems</strong>, <strong>ROS 2 robotic simulations</strong>, and <strong>edge hardware</strong> that runs on real factory floors.',
@@ -5699,7 +5828,7 @@
         },
         fr: {
           gate_hint: 'Attrapez & lancez le badge 3D (double-clic pour retourner) · Tirez vers le bas ou cliquez pour entrer',
-          gate_enter: 'Entrer dans le Studio',
+          gate_enter: 'Entrer dans le Studio', intro_skip: 'Passer l’intro',
           nav_home: 'Accueil', nav_about: 'À Propos', nav_stack: 'Compétences', nav_work: 'Projets', nav_journey: 'Parcours', nav_honors: 'Diplômes', nav_contact: 'Contact', nav_hire: 'Discutons',
           hero_hello: 'Ghassen Ben Rhouma · Tunis, Tunisie', hero_h1: 'IA Embarquée,', hero_h2: 'Vision &', hero_h3: 'Robotique.',
           hero_bio: 'Je conçois des <strong>systèmes de vision embarquée</strong>, des <strong>simulations robotiques ROS 2</strong> et du <strong>matériel industriel</strong> déployé en usine.',
