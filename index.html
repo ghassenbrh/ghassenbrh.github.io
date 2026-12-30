@@ -1867,6 +1867,49 @@
 
     .honor-desc strong { color: var(--text); font-weight: 700; }
 
+    @media (max-width: 1040px) {
+      .studio-hero {
+        min-height: auto;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 64px 0 28px;
+      }
+      .studio-media-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        flex-shrink: 0;
+      }
+      .studio-photo {
+        object-fit: cover;
+        object-position: center center;
+      }
+      .studio-scrim {
+        background:
+          linear-gradient(180deg, rgba(8, 9, 12, 0.14) 0%, transparent 20%, transparent 78%, var(--bg) 100%);
+      }
+      [data-theme="light"] .studio-scrim {
+        background:
+          linear-gradient(180deg, transparent 78%, var(--bg) 100%);
+      }
+      .studio-swap-pill {
+        right: 12px;
+        bottom: 12px;
+        padding: 7px 12px;
+        font-size: 0.64rem;
+      }
+      .studio-hero-inner {
+        padding-left: 0;
+        width: min(680px, calc(100% - 24px));
+        margin-inline: auto;
+        margin-top: -12px;
+      }
+      .studio-copy {
+        max-width: 100%;
+      }
+    }
+
     @media (max-width: 980px) {
       .honors-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -3157,6 +3200,49 @@
       .spotlight-skills-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
+    @media (max-width: 1040px) {
+      .studio-hero {
+        min-height: auto;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 64px 0 28px;
+      }
+      .studio-media-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        flex-shrink: 0;
+      }
+      .studio-photo {
+        object-fit: cover;
+        object-position: center center;
+      }
+      .studio-scrim {
+        background:
+          linear-gradient(180deg, rgba(8, 9, 12, 0.14) 0%, transparent 20%, transparent 78%, var(--bg) 100%);
+      }
+      [data-theme="light"] .studio-scrim {
+        background:
+          linear-gradient(180deg, transparent 78%, var(--bg) 100%);
+      }
+      .studio-swap-pill {
+        right: 12px;
+        bottom: 12px;
+        padding: 7px 12px;
+        font-size: 0.64rem;
+      }
+      .studio-hero-inner {
+        padding-left: 0;
+        width: min(680px, calc(100% - 24px));
+        margin-inline: auto;
+        margin-top: -12px;
+      }
+      .studio-copy {
+        max-width: 100%;
+      }
+    }
+
     @media (max-width: 980px) {
       .nav-pills, .hire-pill.desktop-only, .desktop-only { display: none; }
       .burger-btn { display: inline-flex; }
@@ -3196,39 +3282,22 @@
       .badge-gate-hint { font-size: 0.66rem; max-width: 310px; line-height: 1.45; }
       .badge-enter-btn { padding: 12px 22px; font-size: 0.86rem; width: min(280px, 86vw); justify-content: center; }
 
-      /* Desktop-Parity 4K Hero on Mobile: full clear 4K desk photo above + frosted card right below */
       .studio-hero {
-        min-height: auto;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: stretch;
-        padding: 58px 0 24px;
+        padding: 58px 0 22px;
       }
       .studio-media-wrap {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        min-height: 230px;
-        flex-shrink: 0;
-      }
-      .studio-photo {
-        object-position: center 14%;
-      }
-      .studio-scrim {
-        background:
-          linear-gradient(180deg, rgba(8, 9, 12, 0.2) 0%, transparent 25%, transparent 72%, var(--bg) 100%);
+        aspect-ratio: 16 / 9;
+        min-height: 0;
       }
       .studio-swap-pill {
         right: 10px;
         bottom: 10px;
-        padding: 6px 11px;
+        padding: 6px 10px;
         font-size: 0.6rem;
       }
       .studio-hero-inner {
-        padding-left: 0;
         width: calc(100% - 20px);
-        margin-inline: auto;
-        margin-top: -14px;
+        margin-top: -10px;
       }
       .studio-copy {
         max-width: 100%;
@@ -3671,7 +3740,7 @@
             <div class="hl-card">
               <div class="hl-top"><span class="hl-tag-wrap"><span class="hl-num">04</span><span class="hl-tag" data-i18n="hl4_tag">DISTINCTION</span></span><span class="hl-val">15.92 / 20</span></div>
               <div class="hl-title" data-i18n="hl4_title">Honors &amp; Licenses</div>
-              <div class="hl-sub" data-i18n="hl4_sub"><strong>2× Excellence Awards</strong> (ISSAT Mateur), <strong>CSWA</strong>, Stanford ML/DL &amp; <strong>EASA A1/A3</strong> Pilot.</div>
+              <div class="hl-sub" data-i18n="hl4_sub"><strong>2× Excellence Awards</strong> (ISSAT Mateur), <strong>B.Sc. EEA</strong> &amp; <strong>M.Sc. Industry 4.0</strong>.</div>
             </div>
           </div>
         </div>
@@ -5590,7 +5659,7 @@
           hl1_tag: 'EMBEDDED AI', hl1_title: 'Real-Time Edge Vision', hl1_sub: '<strong>YOLOv11 &amp; SAM 2.1</strong> inference running under <strong>50 ms</strong> on Raspberry Pi 4 &amp; edge GPUs.',
           hl2_tag: 'ROBOTICS', hl2_title: 'ROS 2 Digital Twins', hl2_sub: '<strong>SOLIDWORKS CSWA</strong> assemblies simulated in <strong>Gazebo Harmonic</strong> with hand-gesture teleop.',
           hl3_tag: 'AUTOMATION', hl3_title: 'Factory PLC & HMI', hl3_sub: 'Production-line <strong>Unitronics PLC</strong>, <strong>ESP32-S3 LVGL</strong> touchscreens &amp; UART/JSON telemetry.',
-          hl4_tag: 'DISTINCTION', hl4_title: 'Honors & Licenses', hl4_sub: '<strong>2× Excellence Awards</strong> (ISSAT Mateur), <strong>CSWA</strong>, Stanford ML/DL &amp; <strong>EASA A1/A3</strong> Pilot.',
+          hl4_tag: 'DISTINCTION', hl4_title: 'Honors & Licenses', hl4_sub: '<strong>2× Excellence Awards</strong> (ISSAT Mateur), <strong>B.Sc. EEA</strong> &amp; <strong>M.Sc. Industry 4.0</strong>.',
           stack_kicker: 'Toolkit & Credentials', stack_heading: 'Tools I use to build intelligent systems',
           stack_sub: 'A focused toolkit spanning computer vision, ROS 2 robotics, edge microcontrollers, and industrial automation.',
           st_all: 'All', st_ai: 'AI & Vision', st_rob: 'Robotics & CAD', st_emb: 'Embedded & PLC', st_code: 'Code & DevOps',
@@ -5644,7 +5713,7 @@
           hl1_tag: 'IA EMBARQUÉE', hl1_title: 'Vision Temps Réel', hl1_sub: 'Inférence <strong>YOLOv11 &amp; SAM 2.1</strong> sous <strong>50 ms</strong> sur Raspberry Pi 4 et GPU embarqués.',
           hl2_tag: 'ROBOTIQUE', hl2_title: 'Jumeaux Numériques ROS 2', hl2_sub: 'Assemblages <strong>SOLIDWORKS CSWA</strong> simulés sous <strong>Gazebo Harmonic</strong> avec téléopération.',
           hl3_tag: 'AUTOMATISATION', hl3_title: 'Automates PLC & IHM', hl3_sub: 'Lignes <strong>Unitronics PLC</strong>, écrans <strong>ESP32-S3 LVGL</strong> et télémétrie UART/JSON.',
-          hl4_tag: 'DISTINCTIONS', hl4_title: 'Prix & Licences', hl4_sub: '<strong>2× Prix d’Excellence</strong> (ISSAT Mateur), <strong>CSWA</strong>, Stanford ML/DL &amp; Pilote <strong>EASA A1/A3</strong>.',
+          hl4_tag: 'DISTINCTIONS', hl4_title: 'Prix & Licences', hl4_sub: '<strong>2× Prix d’Excellence</strong> (ISSAT Mateur), <strong>Licence EEA</strong> &amp; <strong>Master Industrie 4.0</strong>.',
           stack_kicker: 'Outils & Certifications', stack_heading: 'Les outils avec lesquels je conçois mes systèmes',
           stack_sub: 'Une boîte à outils ciblée couvrant la vision par ordinateur, la robotique ROS 2, les microcontrôleurs et l’automatisation.',
           st_all: 'Tous', st_ai: 'IA & Vision', st_rob: 'Robotique & CAO', st_emb: 'Embarqué & PLC', st_code: 'Code & DevOps',
