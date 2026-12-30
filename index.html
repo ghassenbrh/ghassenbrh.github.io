@@ -3477,7 +3477,7 @@
 
   <!-- HERO INTRO VIDEO: badge -> this video -> studio entry -->
   <div class="hero-intro" id="heroIntro" aria-hidden="true">
-    <video id="heroIntroVideo" src="./assets/hero.mp4?v=2" poster="./assets/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+    <video id="heroIntroVideo" src="./assets/hero.mp4?v=3" poster="./assets/hero-poster.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
     <button type="button" class="hero-intro-skip" id="heroIntroSkip" data-i18n="intro_skip">Skip intro</button>
   </div>
 
@@ -4944,7 +4944,7 @@
 
       function preloadHeroVideoBlob() {
         if (heroBlobPromise || reducedMotion) return heroBlobPromise;
-        heroBlobPromise = fetch('./assets/hero.mp4?v=2')
+        heroBlobPromise = fetch('./assets/hero.mp4?v=3')
           .then(res => (res.ok ? res.blob() : null))
           .then(blob => {
             if (!blob) return null;
